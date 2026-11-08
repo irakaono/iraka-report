@@ -20,7 +20,6 @@ import type { Pt } from './contourTrace';
 import type { Point, RoofModel, FaceAttrs } from './roofModel';
 import { buildRoofModelFromFaces, edgeFaceCount } from './roofModel';
 import { roleCounts } from './roofEngine';
-import { offsetPolygonOutward } from './elevationInference';
 import type { ElevationSpec } from './recognizer';
 
 export interface RoofFacesOptions {
@@ -142,6 +141,49 @@ function outerEaveIndex(poly: Pt[], axis: 'x' | 'y', outer: 'min' | 'max'): numb
 
 const roundPts = (poly: Pt[]): Point[] => poly.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
 
+// 点がポリゴン内部か（ray casting）。凹形でも正確＝重心ヒューリスティックの誤判定を避ける。
+function pointInPoly(pt: Pt, poly: Pt[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+    if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < ((xj - xi) * (pt.y - yi)) / (yj - yi + EPS) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+function lineIntersect(px: number, py: number, dx: number, dy: number, qx: number, qy: number, ex: number, ey: number): Pt | null {
+  const den = dx * ey - dy * ex;
+  if (Math.abs(den) < 1e-9) return null;                                // 平行
+  const t = ((qx - px) * ey - (qy - py) * ex) / den;
+  return { x: px + dx * t, y: py + dy * t };
+}
+
+// 単純ポリゴン（凹可）を外側へ d 平行拡張。各辺の外向き法線を **内外判定** で決める（重心ヒューリスティックの誤判定を排除）。
+//   ★rectilinear 入力では外向きが軸平行に定まり、隣接辺の交点も軸平行→結果も rectilinear（ケラバが斜辺化しない）。
+function offsetSimpleOutward(poly: Pt[], d: number): Pt[] {
+  const n = poly.length;
+  if (n < 3 || d === 0) return poly.map((p) => ({ x: p.x, y: p.y }));
+  const lines = poly.map((p, i) => {
+    const q = poly[(i + 1) % n];
+    let nx = q.y - p.y, ny = -(q.x - p.x);
+    const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    if (pointInPoly({ x: mx + nx * 1e-2, y: my + ny * 1e-2 }, poly)) { nx = -nx; ny = -ny; } // 内側なら反転＝外向き
+    let px = p.x + nx * d, py = p.y + ny * d;
+    // rectilinear 入力：軸平行辺のオフセット線は単一座標。その座標を整数へ丸め、隣接線の交点を厳密整数にする
+    //   （交点の浮動小数誤差 → 端数 dpx=12.5 で 0.5 の丸めが辺ごとにズレて斜辺化するのを防ぐ）。
+    if (Math.abs(p.y - q.y) < 1e-6) py = Math.round(py);   // 水平辺
+    if (Math.abs(p.x - q.x) < 1e-6) px = Math.round(px);   // 垂直辺
+    return { px, py, dx: q.x - p.x, dy: q.y - p.y };
+  });
+  const out: Pt[] = [];
+  for (let i = 0; i < n; i++) {
+    const L2 = lines[i], L1 = lines[(i - 1 + n) % n];
+    out.push(lineIntersect(L1.px, L1.py, L1.dx, L1.dy, L2.px, L2.py, L2.dx, L2.dy) ?? { x: poly[i].x, y: poly[i].y });
+  }
+  return out;
+}
+
 // Ver1-1 本体：Outline を長辺方向の棟線でクリップ→2面。安全弁を通らなければ null（=呼び出し側が bbox へ）。
 function outlineFaceInputs(outline: Pt[], pitch: number): RoofFaceInput[] | null {
   if (!outline || outline.length < 4) return null;
@@ -225,26 +267,70 @@ export function roofFaceInputs(outline: Pt[], elevation?: ElevationSpec[], opts:
   return outlineFaceInputs(outline, pitch) ?? bboxFaceInputs(outline, pitch);
 }
 
-// 軒の出（overhang）を屋根面へ反映する：各面を外側へ dpx 平行拡張する。
-//   ★共有辺グラフを壊さない：**2面が共有する頂点（棟・谷の内部辺）は動かさない**。
-//     軒の出で外へ出るのは軒/ケラバ端だけで、棟（建物中央の稜線）は動かないのが物理的にも正しい。
-//     面ごとに素朴に offsetPolygonOutward すると共有頂点が各面バラバラに動き、棟が「共有でなくなって消える」ため必須。
-//   ★純関数。faces は {vertices} を持つ任意型（RoofFaceInput / Studio FaceInput）を受けて同型を返す。
-export function offsetRoofFacesOutward<T extends { vertices: Point[] }>(faces: T[], dpx: number): T[] {
-  if (!dpx || faces.length === 0) return faces;
+// 2面から屋根外形（Outline）を復元する＝共有する棟辺を境に2リングを外周で縫合。
+//   ★Ver1-1 は「棟辺ちょうど1本を共有する2面」。その棟辺で割る前の Outline は、棟辺を除いた両面の外周を繋げば戻る。
+//     復元 Outline は単純ポリゴン（split で生じた pinch 点も含むが、offsetSimpleOutward は pinch でも rectilinear を保つ）。
+//     ★これで「面を直接 offset して pinch から斜辺が生える」問題を回避（外形を offset→再分割 する経路に載せる）。
+function reconstructOutline(faces: RoofFaceInput[]): Pt[] | null {
+  if (faces.length !== 2) return null;
+  const f0 = faces[0].vertices, f1 = faces[1].vertices;
+  const n = f0.length, m = f1.length;
+  if (n < 3 || m < 3) return null;
+  const key = (p: Point) => `${Math.round(p.x)},${Math.round(p.y)}`;
+  // 共有棟辺：f0 の辺 (k→k+1) が f1 の辺 (j→j+1) と逆向きに一致（多様体条件）。
+  for (let k = 0; k < n; k++) {
+    const a0 = f0[k], b0 = f0[(k + 1) % n];
+    for (let j = 0; j < m; j++) {
+      const a1 = f1[j], b1 = f1[(j + 1) % m];
+      if (key(a0) === key(b1) && key(b0) === key(a1)) {
+        const ring: Pt[] = [];
+        for (let t = 1; t <= n; t++) ring.push({ x: f0[(k + t) % n].x, y: f0[(k + t) % n].y });      // R1..R0（f0 外周・n頂点）
+        for (let t = 2; t <= m - 1; t++) ring.push({ x: f1[(j + t) % m].x, y: f1[(j + t) % m].y });   // R0の次..R1の手前（f1 外周）
+        const cleaned = cleanRing(ring);
+        return cleaned.length >= 4 ? cleaned : null;
+      }
+    }
+  }
+  return null;
+}
+
+// 稜線対応の面ごと offset（外形復元が成立しない構成＝下屋の複数面・片流れ 等のフォールバック）。
+//   共有頂点（棟/谷端）は「稜線に沿う軸」だけ延長し「直交軸（棟位置）」は固定＝棟を消さず・ケラバを軸平行に保つ。
+//   ★テンプレの面は矩形（pinch なし）なので、この面ごと offset でも斜辺は生じない。
+function offsetFacesRidgeAware(faces: RoofFaceInput[], dpx: number): RoofFaceInput[] {
   const key = (p: Point) => `${Math.round(p.x)},${Math.round(p.y)}`;
   const count = new Map<string, number>();
   for (const f of faces) for (const v of f.vertices) count.set(key(v), (count.get(key(v)) ?? 0) + 1);
-  const shared = new Set([...count.entries()].filter(([, c]) => c > 1).map(([k]) => k)); // 2面以上が共有＝内部辺（棟/谷）の頂点
+  const shared = new Set([...count.entries()].filter(([, c]) => c > 1).map(([k]) => k));
   return faces.map((f) => {
-    const moved = offsetPolygonOutward(f.vertices, dpx);
-    const vertices: Point[] = moved.map((p, i) =>
-      shared.has(key(f.vertices[i]))
-        ? { x: f.vertices[i].x, y: f.vertices[i].y }          // 共有頂点は固定（棟を動かさない）
-        : { x: Math.round(p.x), y: Math.round(p.y) },         // 外周（軒/ケラバ）だけ外へ
-    );
+    const moved = offsetSimpleOutward(f.vertices, dpx);
+    const n = f.vertices.length;
+    const vertices: Point[] = f.vertices.map((v, i) => {
+      if (!shared.has(key(v))) return { x: Math.round(moved[i].x), y: Math.round(moved[i].y) }; // 外周（軒/ケラバ）は外へ
+      const prev = f.vertices[(i - 1 + n) % n], next = f.vertices[(i + 1) % n];
+      const ridgeNbr = shared.has(key(prev)) ? prev : shared.has(key(next)) ? next : null;
+      if (!ridgeNbr) return { x: v.x, y: v.y };
+      const ridgeHorizontal = Math.abs(ridgeNbr.x - v.x) >= Math.abs(ridgeNbr.y - v.y);
+      return ridgeHorizontal ? { x: Math.round(moved[i].x), y: v.y } : { x: v.x, y: Math.round(moved[i].y) };
+    });
     return { ...f, vertices };
   });
+}
+
+// 軒の出（overhang）を屋根面へ反映する：屋根を外側へ dpx 平行拡張する。
+//   ★方針＝**外形を復元→外形なり offset→再分割**：棟が中央に1本のまま、全辺 軸平行（ケラバも斜辺化しない）で外形なりを保つ。
+//     「面を直接 offset して共有頂点を固定」だと split の pinch 点から斜辺が生えたため（実機のケラバ斜め）、外形経由に載せ替える。
+//   ★2面が棟辺1本を共有する構成でのみ外形復元＝Ver1-1 の正経路。復元できない構成（下屋の複数面・片流れ）は面ごと稜線対応 offset。
+//   ★純関数。RoofFaceInput（＝Studio FaceInput と同型 {vertices,pitch,eaveEdgeIndex}）を受けて同型を返す。
+export function offsetRoofFacesOutward(faces: RoofFaceInput[], dpx: number): RoofFaceInput[] {
+  if (!dpx || faces.length === 0) return faces;
+  const outline = reconstructOutline(faces);
+  if (outline) {
+    const grown = roundPts(offsetSimpleOutward(outline, dpx));
+    const split = roofFaceInputs(grown, undefined, { pitch: faces[0].pitch }); // 外形なり2面（不成立時のみ clean な bbox）
+    return split;
+  }
+  return offsetFacesRidgeAware(faces, dpx);
 }
 
 // Roof Outline → RoofModel（F-3）。roofFaceInputs に attrs（costing）を足して共有辺グラフを組む。★役割は付けない（創発）。
