@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>保証申請書メーカー｜甍AI</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#EEF3F8;font-family:Meiryo,"Yu Gothic",sans-serif;color:#222;font-size:16px;line-height:1.6}
+header{background:linear-gradient(135deg,#1F4E79,#2E74B5);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+header a{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 10px;white-space:nowrap}
+header h1{font-size:19px;margin:0;font-weight:800}
+header small{display:block;font-size:12px;opacity:.85;font-weight:400}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 64px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+h2{font-size:16px;color:#1F4E79;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2 .n{background:#1F4E79;color:#fff;border-radius:6px;font-size:12px;padding:1px 7px}
+.tray{border:2px dashed #9DB9D5;border-radius:12px;background:#F7FAFD;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.tray.over{border-color:#2E74B5;background:#E7F1FB}
+.tray b{display:block;font-size:16px;color:#1F4E79}
+.tray span{font-size:13px;color:#5B6B7B}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #1F4E79;background:#fff;color:#1F4E79;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.main{background:#1F4E79;color:#fff;min-height:50px;padding:0 24px}
+.btn.sub{border-color:#C7D3DF;color:#33475B;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #C7D3DF;background:#fff}
+.chip.ok{border-color:#2F9E44;color:#1E7A33}.chip.ng{border-color:#C92A2A;color:#C92A2A}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.f{display:flex;flex-direction:column;gap:3px}.f.w{grid-column:1/-1}
+.f label{font-size:13px;font-weight:700;color:#33475B}
+.f small{color:#6B7A89;font-size:12px}
+.f input,.f select{min-height:44px;padding:8px 11px;border:1.5px solid #C7D3DF;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:#222;width:100%}
+.f input.auto,.f select.auto{border-color:#2F9E44;background:#F2FBF5}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.unit{white-space:nowrap;color:#6B7A89}
+.cands{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.cands small{flex-basis:100%}
+.cands button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #2E74B5;background:#fff;color:#1F4E79;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;font-size:15px}
+.opts input{width:22px;height:22px;accent-color:#1F4E79}
+.stampbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFF8EC;border:1px solid #F2D49B;font-size:13px}
+.stampbox img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #eee;border-radius:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.msg{font-size:14px;color:#5B6B7B;flex-basis:100%}.msg.err{color:#C92A2A;font-weight:700}.msg.ok{color:#1E7A33;font-weight:700}
+.save{font-size:12px;color:#6B7A89}
+.steps{margin:0;padding-left:20px;font-size:14px}.steps li{margin:4px 0}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #E6ECF2;flex-wrap:wrap}
+.hist li:first-child{border-top:0}
+.hist .t{flex:1;min-width:180px}.hist .t b{display:block}.hist .t span{font-size:12px;color:#6B7A89}
+.hist .btn{min-height:38px;font-size:13px;padding:0 12px}
+.note{font-size:12px;color:#6B7A89;margin:8px 0 0}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.tray{grid-template-columns:1fr;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./portal.html">← メニュー</a>
+  <h1>保証申請書メーカー<small>日鉄鋼板 ニスクカラーPro GH（WITHDOM 新築・板金屋根）</small></h1>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2><span class="n">1</span>資料を入れる</h2>
+    <div class="tray" id="tray">
+      <div><b>確認申請書・見積書・建築確認図面のPDFをドロップ</b>
+        <span>まとめて入れられます。読み取りはこの端末の中だけで行い、外部には送りません。</span>
+        <div class="files" id="files"></div></div>
+      <label class="btn">ファイルを選ぶ<input type="file" id="fin" accept="application/pdf,.pdf" multiple hidden></label>
+    </div>
+    <p class="note">確認申請書（第二面・第三面）→ 施工場所・施主の住所と氏名／見積書 → 使用面積（ルーフィングの㎡）・記載者／図面 → 施主名・勾配の候補。スキャン画像のPDFは読めません。</p>
+  </section>
+
+  <form class="card" id="form" autocomplete="off" novalidate>
+    <h2><span class="n">2</span>内容を確認・入力 <span class="save" id="saveState"></span></h2>
+    <div class="grid">
+      <div class="f w"><label for="site">① 施工場所</label><input id="site"><small>確認申請書 第三面【1.地名地番】</small><div class="cands" id="siteCands"></div></div>
+      <div class="f w"><label for="koji">① 工事名</label><input id="koji" placeholder="例：〇〇 〇〇様邸新築工事"></div>
+      <div class="f w"><label for="addr">② 施主 住所</label><input id="addr"><small>確認申請書 第二面【1.建築主】【ニ.住所】</small></div>
+      <div class="f"><label for="owner">② 施主 氏名</label><input id="owner" placeholder="例：〇〇 〇〇様"></div>
+      <div class="f"><small id="ownerNote"></small></div>
+      <div class="f"><label for="area">⑤ 使用面積</label><div class="row"><input id="area" inputmode="decimal"><span class="unit">㎡</span></div><small id="areaNote">見積書の屋根材（デコルーフ等）の数量</small></div>
+      <div class="f"><label for="pitch">⑤ 勾配</label><div class="row"><input id="pitch" inputmode="decimal"><span class="unit">／100</span></div><small>3.5寸なら 35</small><div class="cands" id="pitchCands"></div></div>
+      <div class="f"><label for="housing">⑤ 施工方式</label><select id="housing"><option>立平葺</option><option>横葺</option><option>瓦棒葺</option></select></div>
+      <div class="f"></div>
+      <div class="f"><label for="start">⑧ 施工開始（荷揚げ日）</label><div class="row"><input type="date" id="start"><button type="button" class="btn sub" data-today="start">今日</button></div></div>
+      <div class="f"><label for="end">⑨ 施工完了日</label><div class="row"><input type="date" id="end"><button type="button" class="btn sub" data-today="end">今日</button></div></div>
+      <div class="f"><label for="writer">⑫ 記載者名</label><select id="writer"><option>原　宏己</option><option>丸谷　宏伸</option><option>小野　哲也</option><option value="">その他（右に入力）</option></select></div>
+      <div class="f"><label for="writer2">その他の記載者</label><input id="writer2" placeholder="氏名"></div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn sub" id="reset">新しい申請書（入力を空にする）</button>
+    </div>
+  </form>
+
+  <section class="card">
+    <h2><span class="n">3</span>出力</h2>
+    <div class="opts">
+      <label><input type="checkbox" id="noYellow" checked>入力欄の黄色を消す（提出用）</label>
+      <label><input type="checkbox" id="stamp">角印を入れる（櫻井さんの確認後、タカギ資材へ出す用）</label>
+    </div>
+    <div class="stampbox" id="stampBox">
+      <img id="stampImg" alt="" hidden>
+      <span id="stampState">角印の画像：未登録</span>
+      <label class="btn sub">角印を登録<input type="file" id="stampFile" accept="image/png" hidden></label>
+      <button type="button" class="btn sub" id="stampDel" hidden>登録を消す</button>
+    </div>
+    <p class="note">角印の画像は公開サーバーには置いていません。この端末のブラウザの中にだけ保存されます（透過PNG）。端末ごとに1回登録してください。</p>
+    <div class="acts">
+      <button type="button" class="btn main" id="go">Excelを出力</button>
+      <button type="button" class="btn" id="mail1">櫻井さんへの確認メール文をコピー</button>
+      <button type="button" class="btn" id="mail2">タカギ資材への依頼メール文をコピー</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p class="note">建物の種類（一般住宅）・用途（屋根）・送付先（元請）・周囲環境（住宅地区）は様式の○のまま。申請書記載日・原板寸法・色No.・⑥⑦⑬は空欄のまま出力します。PDFは出力したExcelをA3で印刷・PDF保存してください。</p>
+  </section>
+
+  <section class="card">
+    <h2>手順</h2>
+    <ol class="steps">
+      <li>工事完了 → 角印なしで出力 → WITHDOM 櫻井さん（CC：小野・丸谷）へ確認メール</li>
+      <li>「内容問題ございません」の返信 → 下の履歴から開いて「角印を入れる」で出力</li>
+      <li>タカギ資材 高木社長（CC：櫻井さん）へ依頼メール</li>
+      <li>保存先：【甍】顧客資料\ア行\WITHDOM Saitama(株)\〇行\〇〇様邸\【保証申請書】　〇〇様邸.pdf</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>出力した申請書（この端末の履歴）</h2>
+    <ul class="hist" id="hist"></ul>
+    <p class="note" id="histEmpty">まだありません。Excelを出力すると、ここに残ります。</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="./js/hosho-core.js"></script>
+<script>
+(() => {
+'use strict';
+const C = window.HoshoCore;
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const TEMPLATE_URL = './assets/hosho/hosho-template.xlsx';
+const KEY = 'iraka_hosho_v1';          // { draft, history[] }（文字だけ・写真なし）
+const STAMP_DB = 'iraka_hosho_db', STAMP_STORE = 'kv', STAMP_KEY = 'kakuin';
+const FIELDS = ['site','koji','addr','owner','area','pitch','housing','start','end','writer','writer2'];
+const OPTS = ['noYellow','stamp'];
+const WRITERS = ['原　宏己','丸谷　宏伸','小野　哲也'];
+const AREA_NOTE = '見積書の屋根材（デコルーフ等）の数量';
+const $ = id => document.getElementById(id);
+const msg = (t, c) => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (c || ''); };
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
+
+// ---------- 保存（下書き・履歴） ----------
+function loadStore() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function saveStore(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; } }
+let store = loadStore(); if (!Array.isArray(store.history)) store.history = [];
+let ownerName = '';           // 確認申請書・図面から読んだ施主名（「様」なし）
+let currentId = null;         // 履歴から開いた申請書の id
+
+function readForm() {
+  const o = {}; FIELDS.forEach(k => o[k] = $(k).value); OPTS.forEach(k => o[k] = $(k).checked);
+  o.ownerName = ownerName; o.id = currentId; return o;
+}
+function writeForm(o) {
+  FIELDS.forEach(k => { if (o[k] != null) $(k).value = o[k]; $(k).classList.remove('auto'); });
+  OPTS.forEach(k => { if (o[k] != null) $(k).checked = !!o[k]; });
+  ownerName = o.ownerName || ''; currentId = o.id || null;
+}
+let saveTimer = null;
+function saveDraftNow() {
+  clearTimeout(saveTimer); saveTimer = null;
+  store.draft = readForm(); store.draft.savedAt = Date.now();
+  $('saveState').textContent = saveStore(store) ? '🟢 下書き保存済み' : '🔴 下書きを保存できません';
+}
+function saveDraftSoon() { $('saveState').textContent = '🟡 未保存'; clearTimeout(saveTimer); saveTimer = setTimeout(saveDraftNow, 600); }
+addEventListener('pagehide', () => { if (saveTimer) saveDraftNow(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimer) saveDraftNow(); });
+
+// ---------- 角印（この端末の IndexedDB にだけ保存） ----------
+function idb() {
+  return new Promise((res, rej) => { const r = indexedDB.open(STAMP_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STAMP_STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+async function idbDo(mode, fn) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction(STAMP_STORE, mode); const req = fn(tx.objectStore(STAMP_STORE)); tx.oncomplete = () => { res(req && req.result); db.close(); }; tx.onerror = () => { rej(tx.error); db.close(); }; }); }
+const getStamp = () => idbDo('readonly', s => s.get(STAMP_KEY)).catch(() => null);
+let stampUrl = null;
+async function showStamp() {
+  const b = await getStamp();
+  if (stampUrl) URL.revokeObjectURL(stampUrl), stampUrl = null;
+  if (b) { stampUrl = URL.createObjectURL(new Blob([b], { type: 'image/png' })); $('stampImg').src = stampUrl; }
+  $('stampImg').hidden = !b; $('stampDel').hidden = !b;
+  $('stampState').textContent = b ? '角印の画像：登録済み（この端末）' : '角印の画像：未登録';
+  return b;
+}
+$('stampFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const buf = new Uint8Array(await f.arrayBuffer());
+  if (!(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47)) { msg('PNG画像を選んでください', 'err'); return; }
+  try { await idbDo('readwrite', s => s.put(buf, STAMP_KEY)); await showStamp(); msg('角印を登録しました（この端末）', 'ok'); }
+  catch (err) { msg('角印を保存できませんでした：' + (err && err.message || err), 'err'); }
+});
+$('stampDel').addEventListener('click', async () => {
+  if (!confirm('この端末に登録した角印の画像を消しますか？')) return;
+  await idbDo('readwrite', s => s.delete(STAMP_KEY)).catch(() => {}); $('stamp').checked = false; await showStamp(); saveDraftSoon();
+});
+
+// ---------- PDF 読み取り ----------
+async function pdfPages(file) {
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, standardFontDataUrl: PDFJS + 'standard_fonts/' }).promise;
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) { const items = (await (await doc.getPage(i)).getTextContent()).items; pages.push({ lines: C.linesFromItems(items), points: C.pointsFromItems(items) }); }
+  return pages;
+}
+// 確認申請書の値は図面より優先（図面の値で上書きしない）
+const fromKakunin = new Set();
+function setAuto(id, v, src) {
+  if (v == null || v === '') return;
+  if (src !== 'kakunin' && fromKakunin.has(id)) return;
+  const el = $(id); el.value = v; el.classList.add('auto'); if (src === 'kakunin') fromKakunin.add(id);
+}
+function chip(text, cls) { const s = document.createElement('span'); s.className = 'chip ' + (cls || ''); s.textContent = text; $('files').appendChild(s); }
+function pitchCands(list) {
+  const box = $('pitchCands'); box.textContent = '';
+  if (!list || !list.length) return;
+  if (list.length === 1) { setAuto('pitch', Math.round(list[0] * 10)); return; }
+  const lab = document.createElement('small'); lab.textContent = '図面の勾配（主屋根を選んでください）：'; box.appendChild(lab);
+  list.forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v + '寸 → ' + Math.round(v * 10);
+    b.onclick = () => { $('pitch').value = Math.round(v * 10); $('pitch').classList.add('auto'); saveDraftSoon(); }; box.appendChild(b); });
+}
+function setOwner(name, src) {
+  if (!name) return; if (src !== 'kakunin' && fromKakunin.has('owner')) return;
+  const o = C.ownerFields(name); if (!o) return;
+  ownerName = o.key; setAuto('owner', o.owner, src); setAuto('koji', o.koji, src);
+}
+// 施工場所：地番 ⇔ 住居表示 を切り替えるボタン
+function siteCands(chiban, jukyo) {
+  const box = $('siteCands'); box.textContent = '';
+  if (!chiban || !jukyo) return;
+  [['地番', chiban], ['住居表示', jukyo]].forEach(([lab, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab + '：' + v;
+    b.onclick = () => { $('site').value = v; $('site').classList.add('auto'); saveDraftSoon(); }; box.appendChild(b); });
+}
+// 記載者：見積書の「担当者」が名字だけ（丸谷）でも選べるように
+function pickWriter(person) {
+  const p = String(person || '').replace(/\s+/g, ''); if (!p) return;
+  const hit = WRITERS.find(w => w.replace(/\s+/g, '') === p) || WRITERS.find(w => w.replace(/\s+/g, '').startsWith(p));
+  if (hit) { $('writer').value = hit; $('writer').classList.add('auto'); }
+}
+
+async function handle(files) {
+  if (!window.pdfjsLib) { msg('PDFの読み取り部品を読み込めませんでした（インターネット接続を確認）', 'err'); return; }
+  for (const f of files) {
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { chip(f.name + '：PDFではありません', 'ng'); continue; }
+    try {
+      const pages = await pdfPages(f); const L = pages.flatMap(p => p.lines); const k = C.kind(L.join('\n'));
+      if (k === 'kakunin') {
+        const r = C.parseKakunin(L);
+        setOwner(r.name, 'kakunin'); setAuto('addr', r.addr, 'kakunin'); setAuto('site', r.site, 'kakunin'); siteCands(r.site, r.jukyo);
+        const ap = (r.applicants || '').replace(/\s+/g, ''), nm = (r.name || '').replace(/\s+/g, '');
+        $('ownerNote').textContent = ap && nm && ap !== nm && ap.startsWith(nm) ? '確認申請書の申請者は連名です：' + r.applicants + '（連名で出すときは、氏名・工事名を直してください）' : '';
+        chip('確認申請書：' + (r.name || '氏名を読めず') + (r.site ? '' : '・地名地番なし'), r.name ? 'ok' : 'ng');
+      } else if (k === 'mitsumori') {
+        const r = C.parseMitsumori(L);
+        setAuto('area', r.area); if (r.pitch != null) setAuto('pitch', r.pitch);
+        $('areaNote').textContent = r.areaFrom === 'body'
+          ? '見積書の屋根材（デコルーフ等）の数量' + (r.body.length > 1 ? '：' + r.body.join(' ＋ ') + ' ＝ ' + r.area + '㎡' : '') + (r.roofingArea != null && r.roofingArea !== r.area ? '　※ルーフィングの合計（' + r.roofingArea + '㎡）と違います。確認してください' : '')
+          : r.areaFrom === 'roofing' ? '見積書のルーフィングの数量（屋根材の行が見つからないため）' : AREA_NOTE;
+        if (r.person) pickWriter(r.person);
+        if (!ownerName && r.kenmei) { const n = r.kenmei.replace(/様邸$/, '').trim(); if (/\S\s+\S/.test(n)) setOwner(n, 'mitsumori'); }
+        chip('見積書：' + (r.area != null ? r.area + '㎡' : '面積を読めず') + (r.pitch != null ? '・' + r.pitch + '/100' : ''), r.area != null ? 'ok' : 'ng');
+      } else if (k === 'zumen') {
+        const r = C.parseZumen(pages);
+        setOwner(r.name, 'zumen'); setAuto('site', r.site, 'zumen'); pitchCands(r.pitchCandidates);
+        chip('図面：' + (r.name || '施主名なし') + (r.pitchCandidates.length ? '・勾配 ' + r.pitchCandidates.join('/') + '寸' : '・勾配を読めず'), r.name ? 'ok' : 'ng');
+      } else chip(f.name + '：文字を読み取れません（スキャンPDFかも）', 'ng');
+    } catch (e) { chip(f.name + '：読み込み失敗', 'ng'); }
+  }
+  msg('緑の枠が自動で入った項目です。内容を確認してください。'); saveDraftSoon();
+}
+
+const tray = $('tray');
+['dragenter','dragover'].forEach(t => tray.addEventListener(t, e => { e.preventDefault(); tray.classList.add('over'); }));
+['dragleave','drop'].forEach(t => tray.addEventListener(t, e => { e.preventDefault(); tray.classList.remove('over'); }));
+tray.addEventListener('drop', e => handle([...e.dataTransfer.files]));
+$('fin').addEventListener('change', e => { handle([...e.target.files]); e.target.value = ''; });
+document.querySelectorAll('[data-today]').forEach(b => b.addEventListener('click', () => { const d = new Date(), p = n => String(n).padStart(2, '0'); $(b.dataset.today).value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); saveDraftSoon(); }));
+['input','change'].forEach(t => document.addEventListener(t, e => {
+  if (!e.target.id || e.target.type === 'file') return;
+  if (e.isTrusted && t === 'input') { e.target.classList.remove('auto'); fromKakunin.delete(e.target.id); if (e.target.id === 'owner') ownerName = ''; }
+  saveDraftSoon();
+}));
+
+// ---------- 出力 ----------
+const ymd = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return { y, m, d }; };
+const writer = () => $('writer').value || $('writer2').value.trim();
+const nameOf = () => (ownerName || $('owner').value.replace(/様$/, '')).trim();
+const yashiki = n => /株式会社|有限会社|合同会社|合資会社|法人/.test(n) ? n + '様' : n + '様邸';
+function collect() {
+  const num = v => { const s = C.z2h(v).trim(); return s === '' ? null : parseFloat(s); };
+  return { site: $('site').value.trim(), koji: $('koji').value.trim(), addr: $('addr').value.trim(), owner: $('owner').value.trim(),
+    area: num($('area').value), pitch: num($('pitch').value), start: ymd($('start').value), end: ymd($('end').value), writer: writer(),
+    housing: $('housing').value, stamp: $('stamp').checked, noYellow: $('noYellow').checked };
+}
+function download(bytes, fn) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+$('go').addEventListener('click', async () => {
+  const d = collect(); const errs = C.validate(d);
+  if (errs.length) { msg(errs.join('／'), 'err'); return; }
+  if (!window.JSZip) { msg('Excel作成の部品を読み込めませんでした（インターネット接続を確認）', 'err'); return; }
+  try {
+    $('go').disabled = true; msg('作成中…');
+    let stampBytes = null;
+    if (d.stamp) { stampBytes = await getStamp(); if (!stampBytes) { msg('角印の画像が未登録です。「角印を登録」から透過PNGを選んでください', 'err'); return; } }
+    const res = await fetch(TEMPLATE_URL); if (!res.ok) throw new Error('様式（テンプレート）を読み込めません');
+    const bytes = await C.fillXlsx(JSZip, new Uint8Array(await res.arrayBuffer()), d, stampBytes);
+    const fn = C.fileName(nameOf(), d.stamp);
+    download(bytes, fn);
+    addHistory(d.stamp); msg('ダウンロードしました：' + fn, 'ok');
+  } catch (err) { msg('出力できませんでした：' + (err && err.message || err), 'err'); }
+  finally { $('go').disabled = false; }
+});
+
+// ---------- 履歴 ----------
+function addHistory(stamped) {
+  store.lastWriter = writer();
+  const now = Date.now(); const data = readForm();
+  if (!currentId) currentId = data.id = 'h' + now.toString(36);
+  const prev = store.history.find(h => h.id === currentId);
+  const entry = { id: currentId, name: nameOf(), at: now, stamped: !!(stamped || (prev && prev.stamped)), data };
+  store.history = [entry].concat(store.history.filter(h => h.id !== currentId)).slice(0, 60);
+  saveDraftNow(); renderHist();
+}
+function renderHist() {
+  const ul = $('hist'); ul.textContent = '';
+  $('histEmpty').hidden = store.history.length > 0;
+  for (const h of store.history) {
+    const li = document.createElement('li');
+    const t = document.createElement('div'); t.className = 't';
+    const b = document.createElement('b'); b.textContent = (h.name ? yashiki(h.name) : '（施主名なし）') + (h.stamped ? '　🟥角印出力済み' : '');
+    const s = document.createElement('span'); const dt = new Date(h.at);
+    s.textContent = '最終出力 ' + dt.getFullYear() + '/' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0') + (h.data && h.data.end ? '　完了 ' + h.data.end.replace(/-/g, '/') : '');
+    t.append(b, s);
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'btn'; open.textContent = '開く';
+    open.onclick = () => { if (!confirm((h.name || '') + '様邸を開きます。今の入力内容は置き換わります。')) return; writeForm(h.data); fromKakunin.clear(); $('pitchCands').textContent = ''; $('files').textContent = ''; saveDraftNow(); msg((h.name || '') + '様邸を開きました。', 'ok'); scrollTo({ top: 0, behavior: 'smooth' }); };
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn sub'; del.textContent = '履歴から消す';
+    del.onclick = () => { if (!confirm((h.name || '') + '様邸を履歴から消しますか？（出力済みのExcelは消えません）')) return; store.history = store.history.filter(x => x.id !== h.id); if (currentId === h.id) currentId = null; saveDraftNow(); renderHist(); };
+    li.append(t, open, del); ul.appendChild(li);
+  }
+}
+$('reset').addEventListener('click', () => {
+  if (!confirm('入力を空にして、新しい申請書を始めますか？（履歴は残ります）')) return;
+  FIELDS.forEach(k => { $(k).value = ''; $(k).classList.remove('auto'); });
+  $('housing').value = '立平葺'; $('stamp').checked = false; $('noYellow').checked = true;
+  const w = store.lastWriter; if (w) { if (WRITERS.includes(w)) $('writer').value = w; else { $('writer').value = ''; $('writer2').value = w; } } else $('writer').value = WRITERS[0];
+  ownerName = ''; currentId = null; fromKakunin.clear(); $('pitchCands').textContent = ''; $('files').textContent = '';
+  $('areaNote').textContent = AREA_NOTE; $('siteCands').textContent = ''; $('ownerNote').textContent = ''; saveDraftNow(); msg('');
+});
+$('writer').addEventListener('change', () => { store.lastWriter = writer(); });
+
+// ---------- メール文 ----------
+const SIG = () => '株式会社　甍\n坂戸営業所\n' + (writer() || '') + '\n〒３５０－０２４４\n埼玉県坂戸市森戸１２８２－２\nTEL/FAX０４９－２７７－３３７６';
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); msg(ok, 'ok'); } catch (e) { msg('コピーできませんでした', 'err'); } }
+$('mail1').addEventListener('click', () => {
+  const n = nameOf() || '〇〇';
+  copy('件名：保証申請書\n\nWITHDOM Saitama株式会社\n櫻井 崚　様\n\nいつも大変お世話になっております。\n' + yashiki(n) + 'の屋根工事が完了しましたので、保証申請書をお送りさせていただきます。\n保証申請書の１、２の情報を確認お願いいたします。\n\nよろしくお願い申し上げます。\n\n' + SIG(),
+    'メール文をコピーしました（宛先：WITHDOM 櫻井さん　CC：小野・丸谷）');
+});
+$('mail2').addEventListener('click', () => {
+  const n = nameOf() || '〇〇';
+  copy('件名：保証申請書（' + yashiki(n) + '）\n\nタカギ資材\n高木社長\n\nいつも大変お世話になっております。\nWITHDOM Saitama様 ' + yashiki(n) + 'の保証申請書をお送りいたします。\n確認の上、手配お願いいたします。\n\nよろしくお願い申し上げます。\n\n' + SIG(),
+    'メール文をコピーしました（宛先：タカギ資材 高木社長　CC：櫻井さん）');
+});
+
+// ---------- 起動 ----------
+if (store.draft) { writeForm(store.draft); $('saveState').textContent = '🟢 前回の入力を復元しました'; }
+else if (store.lastWriter) { const w = store.lastWriter; if (WRITERS.includes(w)) $('writer').value = w; else { $('writer').value = ''; $('writer2').value = w; } }
+renderHist(); showStamp();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
