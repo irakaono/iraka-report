@@ -108,6 +108,8 @@
   }
 
   // 値をシリアライズ（dataURL 化）してダンプ（JSON バックアップ用）
+  //   読み取りは1回のトランザクション内で同期的に済ませ、写真の変換（非同期）は読み取りの後で行う。
+  //   （以前は変換を待つ間にトランザクションが終わり、写真が1枚でもあると途中で止まっていた）
   function dumpDB(name, includeBlobs) {
     var I = idb();
     return new Promise(function (resolve) {
@@ -116,16 +118,23 @@
       req.onsuccess = function () {
         var db = req.result, storeNames = Array.prototype.slice.call(db.objectStoreNames);
         if (!storeNames.length) { db.close(); resolve({ name: name, version: db.version, stores: {} }); return; }
-        var out = { name: name, version: db.version, stores: {} };
-        var tx = db.transaction(storeNames, 'readonly'), pending = storeNames.length;
+        var raw = {}, version = db.version, tx = db.transaction(storeNames, 'readonly'), pending = storeNames.length;
+        function finish() {
+          db.close();
+          var out = { name: name, version: version, stores: {} };
+          storeNames.reduce(function (ch, sn) {
+            out.stores[sn] = [];
+            return ch.then(function () {
+              return (raw[sn] || []).reduce(function (c2, row) {
+                return c2.then(function () { return serializeValue(row.value, includeBlobs).then(function (val) { out.stores[sn].push({ key: row.key, value: val }); }); });
+              }, Promise.resolve());
+            });
+          }, Promise.resolve()).then(function () { resolve(out); }, function () { resolve(out); });
+        }
         storeNames.forEach(function (sn) {
           var arr = [], cur = tx.objectStore(sn).openCursor();
-          cur.onsuccess = function (e) {
-            var c = e.target.result;
-            if (c) { serializeValue(c.value, includeBlobs).then(function (val) { arr.push({ key: c.key, value: val }); c.continue(); }); }
-            else { out.stores[sn] = arr; if (--pending === 0) { db.close(); resolve(out); } }
-          };
-          cur.onerror = function () { out.stores[sn] = arr; if (--pending === 0) { db.close(); resolve(out); } };
+          cur.onsuccess = function (e) { var c = e.target.result; if (c) { arr.push({ key: c.key, value: c.value }); c.continue(); } else { raw[sn] = arr; if (--pending === 0) finish(); } };
+          cur.onerror = function () { raw[sn] = arr; if (--pending === 0) finish(); };
         });
       };
       req.onerror = function () { resolve({ name: name, stores: {}, error: true }); };
@@ -267,17 +276,29 @@
         return chain.then(function () {
           if (!db.objectStoreNames.contains(sn)) return;
           var rows = storesObj[sn]; if (!Array.isArray(rows) || rows.length === 0) return;
-          return new Promise(function (res) {
+          // 下書きの正本・写真が上書きされる場合、上書き前の状態を履歴に残す（js/draft-store.js）
+          var revived = rows.map(function (row) { try { return { key: row.key, value: reviveFn(row.value) }; } catch (e) { return null; } }).filter(Boolean);
+          var DSX = root.IrakaDraftStore;
+          var pre = (DSX && dbName === 'iraka_media_db' && sn === 'media') ? DSX.preserveBeforeRestore(revived, 'recovery').catch(function () { return 0; }) : Promise.resolve(0);
+          return pre.then(function () { return new Promise(function (res) {
             var tx = db.transaction(sn, 'readwrite');
             var store = tx.objectStore(sn);
-            rows.forEach(function (row) { try { store.put(reviveFn(row.value), row.key); count++; } catch (e) {} });
+            revived.forEach(function (row) { try { store.put(row.value, row.key); count++; } catch (e) {} });
             tx.oncomplete = function () { res(); };
             tx.onerror = function () { res(); };
             tx.onabort = function () { res(); };
-          });
+          }); });
         });
       }, Promise.resolve()).then(function () { db.close(); return count; });
     });
+  }
+
+  // 復旧の読み込み後：下書きを「復旧画面からの明示的な入力」として正本へ取り込む（今の正本は履歴に残る）
+  function afterDraftRestore(report) {
+    var L = ls();
+    try { var raw = L && L.getItem('iraka_report_drafts_v1'); if (raw != null) L.setItem('iraka_draft_explicit_import_v1', JSON.stringify({ source: 'recovery', at: new Date().toISOString(), len: raw.length })); } catch (e) {}
+    var DSX = root.IrakaDraftStore; if (!DSX) return report;      // 下書き部品が無い画面でも、印により次回起動時に取り込まれる
+    return DSX.afterRestore('recovery').then(function (r) { report.drafts = r; return report; }, function () { return report; });
   }
 
   /* ---- 復元（JSON payload） -------------------------------------------- */
@@ -302,7 +323,7 @@
       if (n === IRAKA_DB_NAME) return;
       chain = chain.then(function () { return restoreGenericDB(n, payload.indexeddb[n], reviveValue).then(function (c) { report.media += c; }); });
     });
-    return chain.then(function () { return report; });
+    return chain.then(function () { return afterDraftRestore(report); });
   }
 
   /* ---- 復元（.irbk / zip 済み bytes） ---------------------------------- */
@@ -349,7 +370,7 @@
         });
       });
     });
-    return chain.then(function () { return report; });
+    return chain.then(function () { return afterDraftRestore(report); });
   }
 
   /* ---- 整合性チェック（読み取り専用） ---------------------------------- */

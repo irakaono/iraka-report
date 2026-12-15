@@ -211,6 +211,8 @@
     if (!confirm('この画面の localStorage に ' + Object.keys(store).length + ' 件を書き戻します。よろしいですか？')) return;
     var n = 0;
     Object.keys(store).forEach(function (k) { try { localStorage.setItem(k, store[k]); n++; } catch (e) {} });
+    // 下書きを書き戻した印（報告書を開いたとき、今の下書きを履歴に残してから取り込む：js/draft-store.js）
+    try { var rawD = localStorage.getItem('iraka_report_drafts_v1'); if (store['iraka_report_drafts_v1'] != null && rawD != null) localStorage.setItem('iraka_draft_explicit_import_v1', JSON.stringify({ source: 'rescue', at: new Date().toISOString(), len: rawD.length })); } catch (e) {}
     msg.textContent = n + ' 件を復元しました。報告書アプリを開き直して確認してください。';
   });
 
