@@ -53,7 +53,7 @@ export default function AcceptancePanel({ quantities, hasDrawing, calibrated, ro
   quantities: QuantityResult[]; hasDrawing: boolean; calibrated: boolean;
   roofModel: RoofModel; scale: number; onAdoptDrain: (d: DrainModel) => void; onClose: () => void;
 }) {
-  const [caseId, setCaseId] = useState<string>(cases.find((c) => c.id === 'mizukami') ? 'mizukami' : (cases[0]?.id ?? ''));
+  const [caseId, setCaseId] = useState<string>(cases.find((c) => c.id === 'case6') ? 'case6' : (cases[0]?.id ?? ''));
   const theCase = cases.find((c) => c.id === caseId);
   const caseWork = theCase?.gutter;
   const overhead = caseWork?.items.find((i) => i.name === '諸経費')?.amount ?? 0;

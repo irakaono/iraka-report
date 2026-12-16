@@ -35,7 +35,7 @@ const ev1 = buildEvidence4Layer({
     why: '軒は立面図実長。勾配伸び率不要。',
     selectedRule: 'RULE-002',
     rejectedRules: [{ rule:'RULE-100（伸び率）', reason:'軒は立面図実長のため' }],
-    caseRef: 'Case001', caseNote: '関根邸と同じ片流れ'
+    caseRef: 'Case001', caseNote: '実例9邸と同じ片流れ'
   },
   calculation: {
     formula: '立面図実長 19.0m',

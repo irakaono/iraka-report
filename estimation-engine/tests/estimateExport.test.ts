@@ -38,7 +38,7 @@ ok(doc.subtotal === expectRoof + expectGutter + 10000, `小計=屋根+雨樋+諸
 ok(doc.tax === Math.round(doc.subtotal * 0.1) && doc.total === doc.subtotal + doc.tax, '税・合計');
 
 // ── 3) 甍 見積書書式 AOA ──
-const quo = buildQuotation(doc, { customer: '水上 智紀', title: '屋根・雨樋工事', site: '東松山市', date: '2025-09-24' });
+const quo = buildQuotation(doc, { customer: '実例6', title: '屋根・雨樋工事', site: '東松山市', date: '2025-09-24' });
 ok(quo.aoa[0][0] === '御　見　積　書', 'ヘッダ 御見積書');
 ok(quo.aoa[10].join(',') === '品名,数量,単位,単価,金額,摘要', '見出し');
 ok(quo.aoa.some((r) => r[3] === '株式会社　甍'), '発行者 甍');
@@ -46,11 +46,11 @@ ok(quo.aoa.some((r) => r[3] === '合　計' && r[4] === doc.total), '合計行')
 ok(quo.cols.length === 6 && quo.merges.length >= 2, '列幅6・結合');
 
 // ── 4) 甍 見積書「書式」完全一致 GridSpec（35列テンプレ） ──
-const grid = buildQuotationGrid(doc, { customer: '水上 智紀', title: '屋根・雨樋工事', site: '東松山市', date: '2025-09-24' });
+const grid = buildQuotationGrid(doc, { customer: '実例6', title: '屋根・雨樋工事', site: '東松山市', date: '2025-09-24' });
 ok(grid.colCount === 35, '35列グリッド');
 ok(grid.cells.find((c) => c.r === 0 && c.c === 11)!.v === '御　見　積　書', '御見積書 (0,11)');
 ok(grid.cells.find((c) => c.r === 2 && c.c === 15)!.v === '7年', '令和7年 (2,15)'); // 2025→令和7
-ok(grid.cells.find((c) => c.r === 4 && c.c === 1)!.v === '水上 智紀', '宛名 (4,1)');
+ok(grid.cells.find((c) => c.r === 4 && c.c === 1)!.v === '実例6', '宛名 (4,1)');
 ok(grid.cells.find((c) => c.r === 4 && c.c === 21)!.v === '株式会社　甍', '発行者 甍 (4,21)');
 ok(grid.cells.some((c) => c.c === 8 && c.v === doc.total && c.numFmt && /¥/.test(c.numFmt)), '税込合計金額 ¥書式');
 // 見出し行(16) に 品名/数量/単位/単価/金額/摘要 が各ブロック左端に

@@ -36,7 +36,7 @@
       "path": "cases/",
       "files": [
         "ProjectCard_template.json",
-        "ProjectCard_Case001_Sekine.json"
+        "ProjectCard_Case001.json"
       ],
       "description": "案件単位の全情報。図面→Annotation→Engine→Evidence→見積→実績→Learning。"
     },
@@ -108,7 +108,7 @@
       {
         "level": 2,
         "unit": "案件",
-        "example": "関根様邸P2026-001",
+        "example": "実例9様邸P2026-001",
         "storage": "ProjectCard"
       },
       {

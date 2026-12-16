@@ -36,8 +36,8 @@ const r2 = calcValley({ planLength: 5.0, mainSlope_sun: 4 });
 console.log(`  計算: √(1 + 0.4²÷2) = √1.08 = ${Math.sqrt(1.08).toFixed(4)}`);
 check('谷Line 5.0m × 1.039 = 5.195m', r2.actualLength, 5.195);
 
-// ── 大垣邸タイプ（主屋5寸、下屋なし）──
-console.log('\n▶ 大垣邸タイプ（平屋寄棟 5寸勾配）');
+// ── 実例10邸タイプ（主屋5寸、下屋なし）──
+console.log('\n▶ 実例10邸タイプ（平屋寄棟 5寸勾配）');
 const r3 = calcAllValleys(
   [
     { id: 'V01', planLength: 5.2,  label: '谷1（南西）' },
@@ -51,7 +51,7 @@ const r3 = calcAllValleys(
 );
 console.log(`  谷${r3.lineCount}本  平面合計 ${r3.totalPlan}m → 実長合計 ${r3.totalActual}m`);
 r3.lines.forEach(l => console.log(`  ${l.id}: ${l.planLength}m × ${l.rate} = ${l.actualLength}m`));
-check('大垣邸 総合実長（≈ 見積30.67m程度）',
+check('実例10邸 総合実長（≈ 見積30.67m程度）',
       r3.totalActual, 26.24 * 1.061, 3.0);  // おおよそ
 
 // ── 複数勾配（主屋5寸、下屋2寸）→ 大きい方5寸採用 ──

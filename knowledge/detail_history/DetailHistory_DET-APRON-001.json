@@ -33,7 +33,7 @@
   "projectRefs": [
     {
       "projectId": "P2026-004",
-      "projectName": "天沼 秀教様邸",
+      "projectName": "実例8 秀教様邸",
       "date": "2026-07-06",
       "note": "切妻+1F南面下屋 ALC外壁 水上全周34.55m RULE-900"
     }
@@ -64,7 +64,7 @@
     {
       "noteId": "NOTE-002",
       "category": "caution",
-      "content": "切妻+下屋の水上は全周4面（RULE-900）。天沼邸で確定。片流れの全周計上（RULE-901NG）と混同しないこと。",
+      "content": "切妻+下屋の水上は全周4面（RULE-900）。実例8邸で確定。片流れの全周計上（RULE-901NG）と混同しないこと。",
       "addedBy": "小野",
       "date": "2026-07-06",
       "evidenceId": "EV-P2026-004-mizukami"
@@ -84,7 +84,7 @@
       "ruleId": "RULE-900",
       "action": "applied",
       "date": "2026-07-06",
-      "reason": "切妻+下屋は水上全周4面。天沼邸（Case004）で確立。"
+      "reason": "切妻+下屋は水上全周4面。実例8邸（Case004）で確立。"
     }
   ],
   "learningCandidates": []

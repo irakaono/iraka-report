@@ -331,10 +331,10 @@ def _dict_to_annotation(d: dict) -> Annotation:
 
 
 # ══════════════════════════════════════════════
-# テスト実行：関根様邸の AnnotationJSON を作成 → PDF出力
+# テスト実行：実例9様邸の AnnotationJSON を作成 → PDF出力
 # ══════════════════════════════════════════════
 if __name__ == "__main__":
-    # ── 関根様邸のAnnotationJSON（人が拾った座標）──
+    # ── 実例9様邸のAnnotationJSON（人が拾った座標）──
     # これは「人がアプリ上でクリックして確定した座標」を模擬したもの
     # 実際の実装ではUIからこの値が来る
     annotations = [
@@ -464,17 +464,17 @@ if __name__ == "__main__":
     # ── AnnotationJSON保存 ──
     save_annotations(
         annotations,
-        "/mnt/user-data/outputs/関根様邸_AnnotationJSON.json",
+        "/mnt/user-data/outputs/実例9様邸_AnnotationJSON.json",
         project_id="P2026-001",
-        pdf_path="関根柊平様邸変更合意契約時図面.pdf"
+        pdf_path="実例9柊平様邸変更合意契約時図面.pdf"
     )
     print("AnnotationJSON保存完了")
 
     # ── PDF描画（RULE-411: 座標はAnnotationJSONから）──
     render_annotations_to_pdf(
-        src_pdf="/mnt/user-data/uploads/関根柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf",
+        src_pdf="/mnt/user-data/uploads/実例9柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf",
         annotations=annotations,
         evidence_cards=evidence_cards,
-        out_pdf="/mnt/user-data/outputs/関根様邸_赤ペンPDF_座標保証版.pdf"
+        out_pdf="/mnt/user-data/outputs/実例9様邸_赤ペンPDF_座標保証版.pdf"
     )
     print("PDF描画完了")

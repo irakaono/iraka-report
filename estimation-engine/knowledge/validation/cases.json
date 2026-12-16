@@ -20,10 +20,10 @@
   },
   "cases": [
     {
-      "id": "fukubori",
-      "customer": "福堀 佑記",
-      "site": "春日部市南",
-      "date": "2026-06-17",
+      "id": "case1",
+      "customer": "実例1",
+      "site": "",
+      "date": "2026-06",
       "roof": {
         "total": 1052285, "subtotal": 956623, "tax": 95662,
         "items": [
@@ -55,10 +55,10 @@
       }
     },
     {
-      "id": "nobe",
-      "customer": "野邉 幸太郎",
-      "site": "加須市琴寄",
-      "date": "2026-06-17",
+      "id": "case2",
+      "customer": "実例2",
+      "site": "",
+      "date": "2026-06",
       "roof": {
         "total": 1371165, "subtotal": 1246514, "tax": 124651,
         "items": [
@@ -89,10 +89,10 @@
       }
     },
     {
-      "id": "uchida",
-      "customer": "内田 恭平",
-      "site": "東松山市 石橋1671-50",
-      "date": "2025-11-18",
+      "id": "case3",
+      "customer": "実例3",
+      "site": "",
+      "date": "2025-11",
       "roof": {
         "total": 1302744, "subtotal": 1184313, "tax": 118431,
         "items": [
@@ -119,10 +119,10 @@
       }
     },
     {
-      "id": "kawahara",
-      "customer": "河原 侑平",
-      "site": "鶴ヶ島市 藤金",
-      "date": "2025-10-10",
+      "id": "case4",
+      "customer": "実例4",
+      "site": "",
+      "date": "2025-10",
       "note": "屋根は再見積り。屋根材IROOF(グランスケア雨樋)。",
       "roof": {
         "total": 928004, "subtotal": 843640, "tax": 84364,
@@ -151,10 +151,10 @@
       }
     },
     {
-      "id": "nakamaru",
-      "customer": "中丸 智文",
-      "site": "青梅市 河辺町8-11-33",
-      "date": "2025-09-27",
+      "id": "case5",
+      "customer": "実例5",
+      "site": "",
+      "date": "2025-09",
       "roof": {
         "total": 1421558, "subtotal": 1292325, "tax": 129233,
         "items": [
@@ -185,10 +185,10 @@
       }
     },
     {
-      "id": "mizukami",
-      "customer": "水上 智紀",
-      "site": "東松山市",
-      "date": "2025-09-24",
+      "id": "case6",
+      "customer": "実例6",
+      "site": "",
+      "date": "2025-09",
       "roof": {
         "total": 1173172, "subtotal": 1066520, "tax": 106652,
         "items": [
@@ -215,10 +215,10 @@
       }
     },
     {
-      "id": "sato",
-      "customer": "佐藤 健",
-      "site": "蓮田市 椿山1-26-17",
-      "date": "2026-01-27",
+      "id": "case7",
+      "customer": "実例7",
+      "site": "",
+      "date": "2026-01",
       "roof": {
         "total": 1612955, "subtotal": 1466323, "tax": 146632,
         "items": [

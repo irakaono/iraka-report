@@ -50,8 +50,8 @@ chk('Confidence<90',       r2.confidence < 90, true);
 console.log(`  interimNote: ${r2.interimNote?.slice(0,60)}...`);
 console.log(`  futureNote[0]: ${r2.futureNote[0]}`);
 
-// ── 大垣邸タイプ（6本、5寸）──
-console.log('\n▶ 大垣邸タイプ  谷6本 5寸勾配 一括Assembly');
+// ── 実例10邸タイプ（6本、5寸）──
+console.log('\n▶ 実例10邸タイプ  谷6本 5寸勾配 一括Assembly');
 const r3 = calcAllValleyAssemblies([
   { id:'V01', planLength:5.2,  label:'谷1' },
   { id:'V02', planLength:5.2,  label:'谷2' },

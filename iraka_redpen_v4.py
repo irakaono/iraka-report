@@ -393,7 +393,7 @@ def generate_redpen_v4(src_pdf, page_no, result, out_path, em=None):
 # 実行
 # ────────────────────────────────────────────
 if __name__ == "__main__":
-    # 関根様邸 テスト結果
+    # 実例9様邸 テスト結果
     test_result = {
         "projectId": "P2026-001",
         "roofType":  "katanagare_north",
@@ -441,9 +441,9 @@ if __name__ == "__main__":
     }
 
     out = generate_redpen_v4(
-        src_pdf='/mnt/user-data/uploads/関根柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf',
+        src_pdf='/mnt/user-data/uploads/実例9柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf',
         page_no=3,
         result=test_result,
-        out_path='/mnt/user-data/outputs/関根様邸_赤ペンPDF_Ver4_0.pdf'
+        out_path='/mnt/user-data/outputs/実例9様邸_赤ペンPDF_Ver4_0.pdf'
     )
     print(f"\n完了: {out}")

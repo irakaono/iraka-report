@@ -25,7 +25,7 @@ const D = 50, renderScale = 2;
 const ptPerRealMM = PT_PER_MM / D;                       // 実mm→PDFポイント
 const withCommas = (v: number) => { const [i, f] = String(v).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); };
 
-// 実図面(水上様邸1階)の横方向寸法列を再現：910 1,137.5 1,137.5 1,820 910 1,820
+// 実図面(実例6様邸1階)の横方向寸法列を再現：910 1,137.5 1,137.5 1,820 910 1,820
 const spans = [910, 1137.5, 1137.5, 1820, 910, 1820];
 const hItems: ScaleTextItem[] = [];
 {

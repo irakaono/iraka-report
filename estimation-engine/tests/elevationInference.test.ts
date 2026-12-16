@@ -5,7 +5,7 @@ let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
 const close = (a: number, b: number, t = 1e-6) => Math.abs(a - b) <= t;
 
-// 勾配三角：「10」と隣接する rise を拾う（実図面 水上様邸：1.5寸・2寸）
+// 勾配三角：「10」と隣接する rise を拾う（実図面 実例6様邸：1.5寸・2寸）
 const tri: ElevTextItem[] = [
   { str: '10', x: 100, y: 100 }, { str: '1.5', x: 122, y: 100 },
   { str: '10', x: 300, y: 200 }, { str: '2', x: 316, y: 205 },

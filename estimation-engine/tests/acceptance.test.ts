@@ -14,7 +14,7 @@ const ok = (cond: boolean, msg: string) => { if (!cond) { throw new Error('FAIL:
 // 出荷ファイルを読む（cwd = estimation-engine）。
 const program = JSON.parse(readFileSync('knowledge/programs/withdom-saitama.gutter.json', 'utf8')) as GutterProgram;
 const cases = JSON.parse(readFileSync('knowledge/validation/cases.json', 'utf8')) as { cases: Array<{ id: string; gutter: CaseWork }> };
-const mizukami = cases.cases.find((c) => c.id === 'mizukami')!;
+const mizukami = cases.cases.find((c) => c.id === 'case6')!;
 const caseWork = mizukami.gutter;
 const overhead = caseWork.items.find((it) => it.name === '諸経費')!.amount; // 10000
 
@@ -41,7 +41,7 @@ ok(program.lines.find((l) => l.quantityKey === 'downspoutLength')!.unitPrice ===
 ok(program.taxRate === 0.1, '税率10%');
 
 // ── 2) 正しい Quantity → 全 PASS、見積が cases.json と完全一致 ──
-const rep = runAcceptance({ caseId: 'mizukami', domain: 'gutter', quantities: exact, program, caseWork, overhead });
+const rep = runAcceptance({ caseId: 'case6', domain: 'gutter', quantities: exact, program, caseWork, overhead });
 ok(rep.passed === true, '水上・完全トレースで ALL PASS');
 ok(rep.estimate.total === caseWork.total, `total 一致 (${rep.estimate.total} === ${caseWork.total})`);
 ok(rep.estimate.subtotal === caseWork.subtotal, `小計一致 (${rep.estimate.subtotal} === ${caseWork.subtotal})`);
@@ -82,7 +82,7 @@ ok(classifyGutterItem('諸経費') === null, '諸経費は数量対象外');
 
 // ── 7) 誤った Quantity → FAIL が立ち、理由が残る ──
 const wrong = exact.map((x) => x.key === 'gutterLength' ? { ...x, value: 15.0 } : x);
-const rep2 = runAcceptance({ caseId: 'mizukami', domain: 'gutter', quantities: wrong, program, caseWork, overhead });
+const rep2 = runAcceptance({ caseId: 'case6', domain: 'gutter', quantities: wrong, program, caseWork, overhead });
 ok(rep2.passed === false, '軒樋15.0で全体FAIL');
 const bad = rep2.l2.find((r) => r.key === 'gutterLength')!;
 ok(bad.verdict === 'FAIL' && bad.actual === 1.2 && bad.allowed === 0.162, 'FAIL理由: actual1.2 > allowed0.162');

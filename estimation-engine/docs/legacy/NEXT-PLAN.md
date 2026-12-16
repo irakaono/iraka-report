@@ -145,7 +145,7 @@ Adapters:       ├ JSON Adapter  = JSON.stringify(exportResult) 以上のこと
 現状は「1ファイル = 1背景」。実務は「1案件 = 図面一式」。目標のツリー:
 
 ```
-Project（案件：今野様邸）
+Project（案件：実例12様邸）
  ├─ Drawing1.pdf
  │   ├─ page1
  │   └─ page2
@@ -179,7 +179,7 @@ Drawing
 
 - 「図面を読み込む」→ **複数選択**で取り込み、左に図面リスト:
   ```
-  今野様邸
+  実例12様邸
   □ A-01 表紙
   □ A-03 平面図
   □ A-06 屋根伏図
@@ -189,7 +189,7 @@ Drawing
   ```
 - 毎回「図面を読み込む」を押さずに ←→ で切替。
 - PDF複数ページにも対応（`getPage(n)` で 1PDF = 複数 Drawing になり得る）。
-- 将来: ドラッグ&ドロップで「今野様邸.zip」（A-01.pdf … 一式）→ 案件として登録。
+- 将来: ドラッグ&ドロップで「実例12様邸.zip」（A-01.pdf … 一式）→ 案件として登録。
 
 ### e0.3.2 の作るもの（実装メモ・Measurement型には触れない）
 1. `Drawing` 型を新設: `{ drawingId, name, pageIndex, image(dataURL/HTMLImageElement) }`。`Project`（軽い概念）に Drawing 配列。

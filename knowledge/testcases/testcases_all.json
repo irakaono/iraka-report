@@ -4,8 +4,8 @@
   "testcases": [
     {
       "case": "Case001",
-      "name": "関根 柊平様邸",
-      "address": "練馬区南大泉3-426-15",
+      "name": "実例9 柊平様邸",
+      "address": "",
       "location": "saitama",
       "version": "Ver.3.0",
       "input": {
@@ -48,7 +48,7 @@
     },
     {
       "case": "Case002",
-      "name": "大垣 勝弘様邸",
+      "name": "実例10 勝弘様邸",
       "address": "春日部市薄谷267",
       "location": "saitama",
       "version": "Ver.3.0",
@@ -84,7 +84,7 @@
     },
     {
       "case": "Case003",
-      "name": "阿部 勇人・理子様邸",
+      "name": "実例11 勇人・理子様邸",
       "address": "朝霞市",
       "location": "saitama",
       "version": "Ver.3.0",
@@ -122,7 +122,7 @@
     },
     {
       "case": "Case004",
-      "name": "天沼 秀教・未絵様邸",
+      "name": "実例8 秀教・未絵様邸",
       "address": "埼玉県桶川市大字川田谷字永久保4865番3",
       "location": "saitama",
       "version": "Ver.3.0",
@@ -163,8 +163,8 @@
     },
     {
       "case": "Case005",
-      "name": "福堀 佑記・心花様邸",
-      "address": "埼玉県春日部市南一丁目2387番4",
+      "name": "実例1様邸",
+      "address": "埼玉県一丁目2387番4",
       "location": "saitama",
       "version": "Ver.3.0",
       "input": {

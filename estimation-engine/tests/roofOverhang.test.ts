@@ -4,7 +4,7 @@
 //   ★核心不変条件（overhang 後）：(1) 棟が中央に1本のまま維持 (2) **斜辺なし（全辺 軸平行）** (3) 谷/隅棟が生えない
 //     (4) 面積が単調増加（外へ拡張）(5) 差分適用（Studio applyOverhang は delta を重ねる）でも同じ結果へ収束。
 //   ★方針：offsetRoofFacesOutward は「外形復元→外形なり offset→再分割」。面を直接 offset しない＝pinch 斜辺を回避。
-//   ★別実邸（実PDF由来）：伝法邸が特殊例でないことを確かめるため、水上邸（本番経路で抽出した実屋根外形）も通す。
+//   ★別実邸（実PDF由来）：伝法邸が特殊例でないことを確かめるため、実例6邸（本番経路で抽出した実屋根外形）も通す。
 import { roofFaceInputs, offsetRoofFacesOutward } from '../src/geometry/roofFaces';
 import { buildRoofModelFromFaces, edgeFaceCount, faceArea } from '../src/geometry/roofModel';
 import { roleCounts } from '../src/geometry/roofEngine';
@@ -75,20 +75,20 @@ checkShape('伝法邸(実機配置)', denbouPlaced, 12.5);
   ok(Math.abs(planar(m0) - outlineArea) <= 2, `伝法邸：外形なり2面＝面積保存（Outline ${Math.round(outlineArea)} / Σ面 ${Math.round(planar(m0))}）＝pinch を含む外形でも bbox 退化しない`);
 }
 
-// ── ② 別実邸：水上 智紀・由香様邸（実PDF「9.250730 1階 平面詳細図」を本番経路で抽出した実屋根外形）────────────
+// ── ② 別実邸：実例6・由香様邸（実PDF「9.250730 1階 平面詳細図」を本番経路で抽出した実屋根外形）────────────
 //   DropLanding と同じ既定で抽出：wallFilter{wtMax:11,minOverlap:20} → traceOutline{cell:2,dilate:3,minStep:24} → footprintToRoofOutline。
 //   ★伝法邸が特殊例でないことの確認＝別の実住宅でも overhang 後に 棟1本・斜辺なし・谷なし・面積拡大 を満たす。
 const mizukamiOutline = mk([[552, 192], [792, 192], [792, 720], [264, 720], [264, 240], [408, 240], [408, 408], [552, 408]]);
-checkShape('水上邸(実PDF)', mizukamiOutline, 12.5);
+checkShape('実例6邸(実PDF)', mizukamiOutline, 12.5);
 // 実機配置（非整数スケール+オフセット）でも同じく健全。
 const mizukamiPlaced = mizukamiOutline.map((p) => ({ x: Math.round(p.x * 0.834 + 11.5), y: Math.round(p.y * 0.834 + 7.2) }));
-checkShape('水上邸(実機配置)', mizukamiPlaced, 20);
+checkShape('実例6邸(実機配置)', mizukamiPlaced, 20);
 
-// 別実邸②：内田 恭平様邸（実「建築確認図面」p2 1階平面図を本番経路で抽出した実屋根外形・凹みジョグ10頂点）。
+// 別実邸②：実例3様邸（実「建築確認図面」p2 1階平面図を本番経路で抽出した実屋根外形・凹みジョグ10頂点）。
 const uchidaOutline = mk([[552, 144], [768, 144], [768, 672], [120, 672], [120, 288], [312, 288], [312, 336], [384, 336], [384, 240], [552, 240]]);
-checkShape('内田邸(実PDF)', uchidaOutline, 12.5);
+checkShape('実例3邸(実PDF)', uchidaOutline, 12.5);
 const uchidaPlaced = uchidaOutline.map((p) => ({ x: Math.round(p.x * 0.713 + 9.6), y: Math.round(p.y * 0.713 + 14.1) }));
-checkShape('内田邸(実機配置)', uchidaPlaced, 25);
+checkShape('実例3邸(実機配置)', uchidaPlaced, 25);
 
 // ── ③ 合成形状（位相の多様性）：矩形／L／T／出窓ジョグ（bay）──────────────────────
 //   いずれも overhang 経路で 斜辺なし・棟1本・面積拡大 が保たれること（外形なり or bbox どちらでも不変条件は同じ）。
@@ -98,4 +98,4 @@ checkShape('T字', mk([[0, 0], [600, 0], [600, 200], [400, 200], [400, 500], [20
 checkShape('出窓ジョグ', mk([[0, 0], [200, 0], [200, -60], [360, -60], [360, 0], [560, 0], [560, 300], [0, 300]]), 20);
 
 if (fails.length) { console.error('❌ 軒の出（overhang）回帰 FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ 軒の出（overhang）回帰（F-3 Ver1-1・LOCK前必須）: 全 ${pass} 件合格（伝法邸＋別実邸2件 水上邸/内田邸＋矩形/L/T/bay × overhang で「棟1本・斜辺なし・谷なし・面積拡大・差分適用」を機械固定＝ケラバ斜め/棟消えの再発防止）`);
+console.log(`✅ 軒の出（overhang）回帰（F-3 Ver1-1・LOCK前必須）: 全 ${pass} 件合格（伝法邸＋別実邸2件 実例6邸/実例3邸＋矩形/L/T/bay × overhang で「棟1本・斜辺なし・谷なし・面積拡大・差分適用」を機械固定＝ケラバ斜め/棟消えの再発防止）`);

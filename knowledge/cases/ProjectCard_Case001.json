@@ -2,9 +2,9 @@
   "_schema": "IrakaProjectCard Ver.1.0",
   "_description": "甍AI積算OS — 案件単位の全情報を保存するProjectCard。積算→受注→施工→実績→反省まで一気通貫。",
   "projectId": "P2026-001",
-  "name": "関根 柊平様邸 新築工事",
-  "address": "練馬区南大泉3-426-15",
-  "client": "関根 柊平",
+  "name": "実例9 柊平様邸 新築工事",
+  "address": "",
+  "client": "実例9 柊平",
   "location": "saitama",
   "createdAt": "2026-07-06",
   "status": "confirmed",
@@ -29,7 +29,7 @@
     ]
   },
   "drawings": {
-    "pdfPath": "uploads/関根柊平様邸変更合意契約時図面.pdf",
+    "pdfPath": "uploads/実例9柊平様邸変更合意契約時図面.pdf",
     "pageCount": 4,
     "elevationPage": 3,
     "scale": 0.01,
@@ -37,7 +37,7 @@
     "confirmedBy": "小野",
     "confirmedAt": "2026-07-06"
   },
-  "annotationJsonPath": "outputs/関根様邸_AnnotationJSON.json",
+  "annotationJsonPath": "outputs/実例9様邸_AnnotationJSON.json",
   "annotations": [
     {
       "id": "ANN-001",
@@ -274,7 +274,7 @@
     }
   ],
   "estimate": {
-    "excelPath": "outputs/関根様邸_御見積書_Evidence連動.xlsx",
+    "excelPath": "outputs/実例9様邸_御見積書_Evidence連動.xlsx",
     "formatVersion": "甍標準フォーマット Ver.1.0",
     "sheets": {
       "roofWork": "御見積書（屋根工事）",

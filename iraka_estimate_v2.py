@@ -367,8 +367,8 @@ if __name__ == "__main__":
     # Excel出力
     out = write_mitsumori_v2(
         template_path="/tmp/mitsumori.xlsx",
-        out_path="/mnt/user-data/outputs/関根様邸_御見積書_Evidence連動.xlsx",
-        project_info={"client":"関根　柊平","name":"関根　柊平様邸 新築工事","address":"練馬区南大泉3-426-15"},
+        out_path="/mnt/user-data/outputs/実例9様邸_御見積書_Evidence連動.xlsx",
+        project_info={"client":"実例9　柊平","name":"実例9　柊平様邸 新築工事","address":""},
         rows_data=rows,
         ev_map=ev_map,
         project_id=PROJECT_ID
@@ -376,10 +376,10 @@ if __name__ == "__main__":
 
     # AnnotationJSONにEvidenceを統合して保存
     try:
-        with open("/mnt/user-data/outputs/関根様邸_AnnotationJSON.json", encoding="utf-8") as f:
+        with open("/mnt/user-data/outputs/実例9様邸_AnnotationJSON.json", encoding="utf-8") as f:
             ann_data = json.load(f)
         ann_data["evidences"] = ev_map
-        with open("/mnt/user-data/outputs/関根様邸_AnnotationJSON.json","w",encoding="utf-8") as f:
+        with open("/mnt/user-data/outputs/実例9様邸_AnnotationJSON.json","w",encoding="utf-8") as f:
             json.dump(ann_data, f, ensure_ascii=False, indent=2)
         print("\nAnnotationJSON にEvidence統合完了")
     except Exception as e:

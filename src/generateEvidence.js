@@ -56,7 +56,7 @@ export function buildEvidence4Layer(p, projectId = 'P_UNKNOWN') {
     //   selectedRule:  'RULE-002',
     //   rejectedRules: [{rule:'RULE-100', reason:'面積計算用。長さには不要。'}],
     //   caseRef:       'Case001',   // 参照した過去案件
-    //   caseNote:      '関根邸と同じ片流れ構造',
+    //   caseNote:      '実例9邸と同じ片流れ構造',
     // }
 
     // ── Layer3: Calculation ──
@@ -174,7 +174,7 @@ export function buildAllEvidence(engineResults, projectId) {
         { rule: 'RULE-100のみ', reason: '伸び率は必要だが面積取得は平面図から' },
       ],
       caseRef: 'Case001',
-      caseNote: '関根邸と同じ片流れ構造',
+      caseNote: '実例9邸と同じ片流れ構造',
     },
     calculation: {
       formula: `投影${areas.totalProj}㎡ × 伸び率${areas.slopeRate}`,
@@ -223,9 +223,9 @@ export function buildAllEvidence(engineResults, projectId) {
       },
       reasoning: {
         why: isRule900
-          ? '切妻+下屋 → 下屋全周4面で計上（天沼邸で確定）。棟2面分=水上2面分の考え方。'
+          ? '切妻+下屋 → 下屋全周4面で計上（実例8邸で確定）。棟2面分=水上2面分の考え方。'
           : isRule901
-          ? '片流れ+下屋 → 東面1か所のみ（福堀邸で確定）。天沼邸の全周ルールは非適用。'
+          ? '片流れ+下屋 → 東面1か所のみ（実例1邸で確定）。実例8邸の全周ルールは非適用。'
           : '水上は屋根タイプで判定する。AIは仮計上のみ。',
         selectedRule: lengths.mizukamiRule || 'RULE-007',
         rejectedRules: isRule900

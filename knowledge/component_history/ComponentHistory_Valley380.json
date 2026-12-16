@@ -21,7 +21,7 @@
   "projectRefs": [
     {
       "projectId": "P2026-002",
-      "projectName": "大垣 勝弘様邸",
+      "projectName": "実例10 勝弘様邸",
       "date": "2026-07-06",
       "quantity": 30.67,
       "slope_sun": null,
@@ -38,7 +38,7 @@
       "action": "added",
       "date": "2026-07-06",
       "reason": "谷板金は隅棟谷専用伸び率√(1+(勾配²÷2))で算出すると確立。通常の流れ伸び率は不使用。",
-      "projectRef": "Case002（大垣邸）で初確認",
+      "projectRef": "Case002（実例10邸）で初確認",
       "changedBy": "小野"
     },
     {
@@ -46,7 +46,7 @@
       "action": "added",
       "date": "2026-07-06",
       "reason": "発注数量=ceil(実長÷有効長)×定尺長。実長≠発注長を明文化。",
-      "projectRef": "Case002（大垣邸）",
+      "projectRef": "Case002（実例10邸）",
       "changedBy": "小野"
     }
   ],
@@ -64,6 +64,6 @@
   ],
   "photos": [],
   "memos": [
-    "大垣邸で谷6本。立面図から直接拾えないため平面図+谷専用伸び率が必須。"
+    "実例10邸で谷6本。立面図から直接拾えないため平面図+谷専用伸び率が必須。"
   ]
 }

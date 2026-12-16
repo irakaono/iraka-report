@@ -23,7 +23,7 @@
   "projectRefs": [
     {
       "projectId": "P2026-001",
-      "projectName": "関根 柊平様邸",
+      "projectName": "実例9 柊平様邸",
       "date": "2026-07-06",
       "quantity": null,
       "slope_sun": null,
@@ -36,7 +36,7 @@
     {
       "correctionId": "HC-001",
       "projectId": "P2026-005",
-      "projectName": "福堀 佑記様邸",
+      "projectName": "実例1様邸",
       "date": "2026-07-06",
       "aiValue": null,
       "humanValue": null,
@@ -66,7 +66,7 @@
       "action": "added | modified | deprecated",
       "date": "2026-07-06",
       "reason": "谷板金は隅棟谷専用伸び率で算出すると確立",
-      "projectRef": "Case002（大垣邸）で確認",
+      "projectRef": "Case002（実例10邸）で確認",
       "changedBy": "小野"
     }
   ],

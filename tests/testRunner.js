@@ -10,7 +10,7 @@ import { IrakaEstimation } from '../src/index.js';
 // ─────────────────────────────────────────────────────────
 const TEST_CASES = [
   {
-    id: 'Case001', name: '関根 柊平様邸',
+    id: 'Case001', name: '実例9 柊平様邸',
     projectId: 'P2026-001',
     input: {
       elevationFlags: {
@@ -40,7 +40,7 @@ const TEST_CASES = [
     notes: '基本片流れ。2F北向き水下。'
   },
   {
-    id: 'Case004', name: '天沼 秀教様邸',
+    id: 'Case004', name: '実例8 秀教様邸',
     projectId: 'P2026-004',
     input: {
       elevationFlags: {
@@ -70,7 +70,7 @@ const TEST_CASES = [
     notes: '切妻+下屋。水上全周4面(RULE-900)が重要テスト。'
   },
   {
-    id: 'Case005', name: '福堀 佑記様邸',
+    id: 'Case005', name: '実例1様邸',
     projectId: 'P2026-005',
     input: {
       elevationFlags: {

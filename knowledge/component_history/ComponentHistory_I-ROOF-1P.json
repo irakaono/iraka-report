@@ -18,31 +18,31 @@
   "projectRefs": [
     {
       "projectId": "P2026-001",
-      "projectName": "関根 柊平様邸",
+      "projectName": "実例9 柊平様邸",
       "quantity": 1,
       "note": "片流れ換気1P"
     },
     {
       "projectId": "P2026-002",
-      "projectName": "大垣 勝弘様邸",
+      "projectName": "実例10 勝弘様邸",
       "quantity": 8,
       "note": "雨押え換気×8（中庭大型）"
     },
     {
       "projectId": "P2026-003",
-      "projectName": "阿部 勇人様邸",
+      "projectName": "実例11 勇人様邸",
       "quantity": 1,
       "note": "片流れ換気"
     },
     {
       "projectId": "P2026-004",
-      "projectName": "天沼 秀教様邸",
+      "projectName": "実例8 秀教様邸",
       "quantity": 1,
       "note": "片流れ換気+雨押え換気"
     },
     {
       "projectId": "P2026-005",
-      "projectName": "福堀 佑記様邸",
+      "projectName": "実例1様邸",
       "quantity": 3,
       "note": "雨押え換気1P×3（現場判断）"
     }
@@ -51,7 +51,7 @@
     {
       "correctionId": "HC-VT-001",
       "projectId": "P2026-005",
-      "projectName": "福堀 佑記様邸",
+      "projectName": "実例1様邸",
       "date": "2026-07-06",
       "aiValue": 1,
       "humanValue": 3,
@@ -99,7 +99,7 @@
   ],
   "photos": [],
   "memos": [
-    "福堀邸: 理論値1本 vs 現場判断3本。窓位置・壁形状による現場判断はルール化が難しい。",
-    "大垣邸: 中庭ある建物は換気数量が通常の2〜3倍になる。"
+    "実例1邸: 理論値1本 vs 現場判断3本。窓位置・壁形状による現場判断はルール化が難しい。",
+    "実例10邸: 中庭ある建物は換気数量が通常の2〜3倍になる。"
   ]
 }

@@ -45,7 +45,7 @@ export interface Drawing {
 // 案件。将来「エクスプローラー」に AI認識/手積算比較/Evidence を生やす器。
 export interface Project {
   schemaVersion: number; // ★最初から持たせる。将来の移行処理の土台（現状 = 1）
-  name: string;          // 案件名 例: 今野様邸
+  name: string;          // 案件名 例: 実例12様邸
   createdAt?: string;    // ISO日時（任意）
   drawings: Drawing[];   // 図面一式
 }

@@ -42,7 +42,7 @@ export function calcLengths(params) {
     }
   } else if (isKata) {
     // 片流れ: 水下1面（下屋含む場合は統合）
-    // Case005(福堀邸): 2F+1F南を一体で計上
+    // Case005(実例1邸): 2F+1F南を一体で計上
     result.noki = +mainNokiLine.toFixed(3);
     steps.push({ step:1, ruleRef:'RULE-002',
       description:'片流れ: 水下軒先1面',
@@ -109,17 +109,17 @@ export function calcLengths(params) {
     result.mizukami = +(mz_N + mz_S + mz_EW).toFixed(3);
     result.mizukamiRule = 'RULE-900';
     steps.push({ step:7, ruleRef:'RULE-007,RULE-900',
-      description:'切妻+下屋: 全周4面計上（Case004天沼邸パターン）',
+      description:'切妻+下屋: 全周4面計上（Case004実例8邸パターン）',
       formula:`北${mz_N} + 南${mz_S.toFixed(3)} + 東西${mz_EW.toFixed(3)} = ${result.mizukami}m`,
       caseRef:'Case004' });
     mizukamiConf = 85;
   } else if (isKata && hasShimoya) {
-    // RULE-901: 片流れ+下屋 → 東面1か所（Case005福堀邸パターン）
+    // RULE-901: 片流れ+下屋 → 東面1か所（Case005実例1邸パターン）
     const mz_east = buildingD + (shimoyaDepth || 0);
     result.mizukami = +mz_east.toFixed(3);
     result.mizukamiRule = 'RULE-901';
     steps.push({ step:7, ruleRef:'RULE-007,RULE-901',
-      description:'片流れ+下屋: 東面1か所（Case005福堀邸パターン）',
+      description:'片流れ+下屋: 東面1か所（Case005実例1邸パターン）',
       formula:`梁間${buildingD} + 下屋${shimoyaDepth || 0} = ${result.mizukami}m`,
       caseRef:'Case005',
       uncertainty:'片流れは物件ごとに確認が必要（RULE-007）' });

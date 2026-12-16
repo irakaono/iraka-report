@@ -9,7 +9,7 @@
 ## 中身
 - 7棟 × (屋根 / 雨樋) = 14見積、112行。税込総額 ¥10,198,804。
 - 各行: `name / qty / unit / unitPrice / amount / note`。各見積: `subtotal / tax / total`。
-- 金額・端数は**原本の記載値を保持**（`fukubori/gutter` の消費税表示に原本由来の1円差あり→`sourceNote`）。
+- 金額・端数は**原本の記載値を保持**（`case1/gutter` の消費税表示に原本由来の1円差あり→`sourceNote`）。
 
 ## 出所と限界
 - 出所: Project「甍AI」保存の見積PDF（テキスト層）。

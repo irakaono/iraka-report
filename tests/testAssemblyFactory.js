@@ -89,9 +89,9 @@ console.log('\n▶ VentAssembly  天井85.6㎡  片流れ → 片流れ換気');
 const vc = createAssembly('Vent', {ceilingArea:85.6, roofType:'katanagare_north'});
 chk('mainVentCount=5(理論値)', vc.mainVentCount, 5);   // ceil(85.6/17.5)=ceil(4.9)=5? wait
 // 85.6÷17.5=4.89 → 5本... いや片流れなら1本のはず
-// 実際: 関根邸天井面積85.6㎡ ÷ 17.5 = 4.9 → 5本
+// 実際: 実例9邸天井面積85.6㎡ ÷ 17.5 = 4.9 → 5本
 // ただし実際の見積は1本... 天井面積の定義を確認
-// 関根邸: 2F床面積ではなく主屋根の投影=85.6㎡
+// 実例9邸: 2F床面積ではなく主屋根の投影=85.6㎡
 // → ceil(85.6/17.5) = 5本が理論値
 // 実際の見積では1本 → 計算基準が違う（実際は棟長に対して計算している可能性）
 // ここはEngineの理論値を確認するテスト
@@ -109,8 +109,8 @@ const ss = createAssembly('SnowStop', {length:19.0});
 chk('units=19', ss.units, 19);
 chk('RULE-002', ss.ruleRefs.includes('RULE-002'), true);
 
-// ── 全体Assembly（関根邸タイプ） ──
-console.log('\n▶ createRoofAssembly  関根邸タイプ（片流れ北向き）');
+// ── 全体Assembly（実例9邸タイプ） ──
+console.log('\n▶ createRoofAssembly  実例9邸タイプ（片流れ北向き）');
 const est = {
   roofType: 'katanagare_north',
   summary: { noki:19.0, gutterCount:2, tatetoi:23.2 },
