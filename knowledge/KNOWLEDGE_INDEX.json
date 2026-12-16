@@ -69,7 +69,7 @@
       "path": "evidence_templates/",
       "files": [
         "evidence_template.json",
-        "evidence_Case005_mizukami_example.json"
+        "evidence_Case005_tachiagari_example.json"
       ],
       "description": "積算根拠4層構造（Observation/Reasoning/Calculation）+ HumanCorrection。"
     },

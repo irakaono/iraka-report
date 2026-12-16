@@ -14,8 +14,8 @@ const ok = (cond: boolean, msg: string) => { if (!cond) { throw new Error('FAIL:
 // 出荷ファイルを読む（cwd = estimation-engine）。
 const program = JSON.parse(readFileSync('knowledge/programs/withdom-saitama.gutter.json', 'utf8')) as GutterProgram;
 const cases = JSON.parse(readFileSync('knowledge/validation/cases.json', 'utf8')) as { cases: Array<{ id: string; gutter: CaseWork }> };
-const mizukami = cases.cases.find((c) => c.id === 'case6')!;
-const caseWork = mizukami.gutter;
+const case6 = cases.cases.find((c) => c.id === 'case6')!;
+const caseWork = case6.gutter;
 const overhead = caseWork.items.find((it) => it.name === '諸経費')!.amount; // 10000
 
 const q = (key: string, label: string, unit: string, value: number, ev: QuantityResult['evidence']): QuantityResult => ({ key, label, value, unit, evidence: ev });

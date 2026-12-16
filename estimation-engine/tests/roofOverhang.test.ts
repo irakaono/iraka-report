@@ -78,11 +78,11 @@ checkShape('実例13邸(実機配置)', case13Placed, 12.5);
 // ── ② 別実邸：実例6様邸（実PDF「9.250730 1階 平面詳細図」を本番経路で抽出した実屋根外形）────────────
 //   DropLanding と同じ既定で抽出：wallFilter{wtMax:11,minOverlap:20} → traceOutline{cell:2,dilate:3,minStep:24} → footprintToRoofOutline。
 //   ★実例13邸が特殊例でないことの確認＝別の実住宅でも overhang 後に 棟1本・斜辺なし・谷なし・面積拡大 を満たす。
-const mizukamiOutline = mk([[552, 192], [792, 192], [792, 720], [264, 720], [264, 240], [408, 240], [408, 408], [552, 408]]);
-checkShape('実例6邸(実PDF)', mizukamiOutline, 12.5);
+const case6Outline = mk([[552, 192], [792, 192], [792, 720], [264, 720], [264, 240], [408, 240], [408, 408], [552, 408]]);
+checkShape('実例6邸(実PDF)', case6Outline, 12.5);
 // 実機配置（非整数スケール+オフセット）でも同じく健全。
-const mizukamiPlaced = mizukamiOutline.map((p) => ({ x: Math.round(p.x * 0.834 + 11.5), y: Math.round(p.y * 0.834 + 7.2) }));
-checkShape('実例6邸(実機配置)', mizukamiPlaced, 20);
+const case6Placed = case6Outline.map((p) => ({ x: Math.round(p.x * 0.834 + 11.5), y: Math.round(p.y * 0.834 + 7.2) }));
+checkShape('実例6邸(実機配置)', case6Placed, 20);
 
 // 別実邸②：実例3様邸（実「建築確認図面」p2 1階平面図を本番経路で抽出した実屋根外形・凹みジョグ10頂点）。
 const case3Outline = mk([[552, 144], [768, 144], [768, 672], [120, 672], [120, 288], [312, 288], [312, 336], [384, 336], [384, 240], [552, 240]]);

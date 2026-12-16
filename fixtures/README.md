@@ -27,10 +27,10 @@ ADR は「**唯一の取り返しのつかない項目＝フィクスチャ4件�
 
 | PDFベースライン（固定済み） | 案件 | 実態 | 役割 | 再読込JSON（推奨名） |
 |---|---|---|---|---|
-| `01-正準ケースA（初回調査）.pdf` | 正準ケースA | 初回調査・**Round1 のみ** | 最小形（単一Round） | `01-nire.iraka-leak.json` |
-| `02-正準ケースB.pdf` | 石井 | 雨漏り**2系統** ＋ 雨樋の**付随所見** | 複数Hypothesis＋incidentalFinding | `02-ishii.iraka-leak.json` |
-| `03-正準ケースC.pdf` | 正準ケースC | 地点**11箇所** | 多地点（source→destination 多数） | `03-lining.iraka-leak.json` |
-| `04-正準ケースD（散水調査）.pdf` | 正準ケースD | 雨漏り**3** ＋ 水漏れ**1**（散水調査） | 複数Hypothesis（Canonical Case #4） | `04-irushi.iraka-leak.json` |
+| `01-正準ケースA（初回調査）.pdf` | 正準ケースA | 初回調査・**Round1 のみ** | 最小形（単一Round） | `01-caseA.iraka-leak.json` |
+| `02-正準ケースB.pdf` | 正準ケースB | 雨漏り**2系統** ＋ 雨樋の**付随所見** | 複数Hypothesis＋incidentalFinding | `02-caseB.iraka-leak.json` |
+| `03-正準ケースC.pdf` | 正準ケースC | 地点**11箇所** | 多地点（source→destination 多数） | `03-caseC.iraka-leak.json` |
+| `04-正準ケースD（散水調査）.pdf` | 正準ケースD | 雨漏り**3** ＋ 水漏れ**1**（散水調査） | 複数Hypothesis（Canonical Case #4） | `04-caseD.iraka-leak.json` |
 
 > 注（ADR §6）：この分類は Ground Truth ではない。フィクスチャの目的は **実案件を固定すること**。
 > Hypothesis の切り方はデータモデル検証時に見直してよい。
