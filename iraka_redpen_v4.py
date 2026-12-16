@@ -441,7 +441,7 @@ if __name__ == "__main__":
     }
 
     out = generate_redpen_v4(
-        src_pdf='/mnt/user-data/uploads/実例9柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf',
+        src_pdf='/mnt/user-data/uploads/実例9様邸変更合意契約時図面_制震ダンパー位置_.pdf',
         page_no=3,
         result=test_result,
         out_path='/mnt/user-data/outputs/実例9様邸_赤ペンPDF_Ver4_0.pdf'

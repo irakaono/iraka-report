@@ -1,6 +1,6 @@
 // 甍AI Phase F / Roof Pipeline — 認識外形（Building Footprint Candidate）→ 屋根解釈の合成（純関数の一本）。
 //   ★配線用の合成層：F-1（geometryFeatures）→ F-2（analyzeRoof）→ Resolver（resolveRoofOutline）を1本に束ねる。
-//     - 認識由来の幾何解釈は**入力の座標空間で閉じる**（画像座標のまま）。閾値・伝法邸 canonical 回帰を壊さない。
+//     - 認識由来の幾何解釈は**入力の座標空間で閉じる**（画像座標のまま）。閾値・実例13邸 canonical 回帰を壊さない。
 //     - Studio は確定 Outline を placeFootprint 相当でキャンバス座標へ写像してから F-3（roofFaceInputs）を呼ぶ。
 //   ★ここは合成だけ（新しい判断はしない）。各段の責務は §8 の LOCK どおり：Resolver だけが外形を確定する。
 

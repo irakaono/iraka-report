@@ -5,7 +5,7 @@
       "id": "RULE-900",
       "category": "物件固有",
       "title": "Case004依存：水上=下屋全周4面",
-      "definition": "切妻+下屋建物（天沼邸タイプ）の水上立ち上がりは下屋全周4面で計上する。南北×梁間+東西×桁行。",
+      "definition": "切妻+下屋建物（実例8邸タイプ）の水上立ち上がりは下屋全周4面で計上する。南北×梁間+東西×桁行。",
       "applicableRoofType": "kirituma",
       "caseRefs": [
         "Case004"
@@ -17,7 +17,7 @@
       "id": "RULE-901",
       "category": "物件固有",
       "title": "Case005依存：水上=東面1か所",
-      "definition": "片流れ+南面下屋建物（福堀邸タイプ）の水上立ち上がりは東面1か所のみ。梁間5.460+南突出1.440=6.9m。",
+      "definition": "片流れ+南面下屋建物（実例1邸タイプ）の水上立ち上がりは東面1か所のみ。梁間5.460+南突出1.440=6.9m。",
       "applicableRoofType": "katanagare_south",
       "caseRefs": [
         "Case005"

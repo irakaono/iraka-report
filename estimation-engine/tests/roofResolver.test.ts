@@ -1,7 +1,7 @@
 // Phase F / Resolver（Ver0）テスト。
 //   ①単体：小さな張り出し→外して矩形へ戻る／大きい張り出し(keep)・凹み(valley)・矩形→外形は変えない／
 //          非対称 tab は軸整合に切る（斜め誤カットを出さない）。
-//   ②伝法邸 Canonical：候補 → 屋根外形を確定。★ポーチ・出窓が外れたきれいな外形（頂点/面積が減る・斜辺0・面積は主屋を保つ）。
+//   ②実例13邸 Canonical：候補 → 屋根外形を確定。★ポーチ・出窓が外れたきれいな外形（頂点/面積が減る・斜辺0・面積は主屋を保つ）。
 //     ★削るのは Resolver だけ（F-2＝analyzeRoof は polygon を返さない／Resolver が polygon を確定する）。判定名は回帰しない。
 import { resolveRoofOutline } from '../src/geometry/roofResolver';
 import type { RoofOutline } from '../src/geometry/roofResolver';
@@ -11,7 +11,7 @@ import { wallFilter } from '../src/geometry/wallFilter';
 import { traceOutline } from '../src/geometry/contourTrace';
 import type { Pt } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -55,7 +55,7 @@ if (Fa.protrusions.length === 1) { // 幾何が張り出しとして拾えた時
   ok(diagCount(Ra.polygon) === 0, '非対称 tab を外しても斜辺を作らない（軸整合）');
 } else { ok(true, '非対称 tab（幾何依存・スキップ可）'); }
 
-// ── ② 伝法邸 Canonical 回帰 ──────────────────────────────
+// ── ② 実例13邸 Canonical 回帰 ──────────────────────────────
 const segs: VecSegment[] = (fix.segments as number[][]).map((a) => ({ x1: a[0], y1: a[1], x2: a[2], y2: a[3] }));
 const cfg: any = fix.canonical;
 const walls = wallFilter(segs, cfg.wallFilter);
@@ -93,4 +93,4 @@ const R2 = resolveRoofOutline(geometryFeatures(traceOutline(walls, cfg.contourTr
 ok(JSON.stringify(R.polygon) === JSON.stringify(R2.polygon), '決定的（同入力→同外形）');
 
 if (fails.length) { console.error('❌ Roof Resolver FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ Roof Resolver (Ver0) test: 全 ${pass} 件合格（除外を外周から外す・keep/valley を残す・軸整合で確定＋伝法邸 38→26頂点・面積256320・斜辺0。削るのは Resolver だけ・判定名は回帰しない）`);
+console.log(`✅ Roof Resolver (Ver0) test: 全 ${pass} 件合格（除外を外周から外す・keep/valley を残す・軸整合で確定＋実例13邸 38→26頂点・面積256320・斜辺0。削るのは Resolver だけ・判定名は回帰しない）`);

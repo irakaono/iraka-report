@@ -1,11 +1,11 @@
-// 伝法邸 Canonical Outline Case 回帰テスト（Phase D）。
+// 実例13邸 Canonical Outline Case 回帰テスト（Phase D）。
 //   実PDF(実住宅・L字/出窓/ポーチ)で初めて外形抽出が成立した例を fixture 固定し、
 //   アルゴリズムを変えても 頂点数・面積・BBox・外形一致率(IoU) が崩れないことを守る。
 //   ★fixture は Reader 抽出の軸平行線分のみ（顧客PDFは持ち込まない）。canonical 期待値も同梱。
 import { wallFilter } from '../src/geometry/wallFilter';
 import { traceOutline, type Pt } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -54,5 +54,5 @@ for (let y = gy0; y <= gy1; y += step) for (let x = gx0; x <= gx1; x += step) {
 const iou = uni ? inter / uni : 0;
 ok(iou >= 0.95, `外形一致率(IoU) ≥ 0.95（実 ${iou.toFixed(3)}）`);
 
-if (fails.length) { console.error('❌ 伝法邸 Canonical FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ 伝法邸 Canonical Outline test: 全 ${pass} 件合格（実PDF外形＝壁候補/頂点/面積/BBox/IoU${(iou).toFixed(3)} を回帰保護）`);
+if (fails.length) { console.error('❌ 実例13邸 Canonical FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
+console.log(`✅ 実例13邸 Canonical Outline test: 全 ${pass} 件合格（実PDF外形＝壁候補/頂点/面積/BBox/IoU${(iou).toFixed(3)} を回帰保護）`);

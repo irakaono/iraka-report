@@ -4,7 +4,7 @@
 //   ②★規律：slope は Geometry から（model pitch=5・elevation pitch=[2] でも slope=5＝Observation で上書きしない）。
 //          overhang は Observation の補正で eave に付く。
 //   ③既存 LOCK を壊さない：出力は既存 RoofConfiguration 契約（buildRoofConfiguration・ConfigEdgeRole）。
-//   ④伝法邸 Canonical：Facts→Candidate→Resolver→F-3→F-4 の一本を通す。
+//   ④実例13邸 Canonical：Facts→Candidate→Resolver→F-3→F-4 の一本を通す。
 import { configFromRoofModel } from '../src/geometry/roofConfigFromModel';
 import { generateRoofFaces } from '../src/geometry/roofFaces';
 import { buildRoofModelFromFaces } from '../src/geometry/roofModel';
@@ -17,7 +17,7 @@ import type { Pt } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
 import type { ElevationSpec } from '../src/geometry/recognizer';
 import type { ConfigEdgeRole } from '../src/geometry/roofConfig';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -69,14 +69,14 @@ ok(Array.isArray(cg.roofs) && cg.roofs.every((u) => typeof u.id === 'string'), '
 ok((cg.roofs[0].edges || []).every((e) => VALID.has(e.role)), 'edges の role はすべて ConfigEdgeRole');
 ok(JSON.stringify(configFromRoofModel(gable)) === JSON.stringify(configFromRoofModel(gable)), '決定的（同入力→同 Configuration）');
 
-// ── ④ 伝法邸 Canonical：Facts→Candidate→Resolver→F-3→F-4 一本 ──
+// ── ④ 実例13邸 Canonical：Facts→Candidate→Resolver→F-3→F-4 一本 ──
 const segs: VecSegment[] = (fix.segments as number[][]).map((a) => ({ x1: a[0], y1: a[1], x2: a[2], y2: a[3] }));
 const cfg: any = fix.canonical;
 const F = geometryFeatures(traceOutline(wallFilter(segs, cfg.wallFilter), cfg.contourTrace)!.polygon);
 const M = generateRoofFaces(resolveRoofOutline(F, analyzeRoof(F)).polygon, undefined, { scale: 1 });
-const C = configFromRoofModel(M, undefined, { name: '伝法邸' });
-ok(C.roofs.length === 1 && C.roofs[0].shape === 'gable', '伝法邸：一本通しで shape=gable');
-ok(C.roofs[0].slope === 5 && roleSet(C.roofs[0].edges).has('ridge') && roleSet(C.roofs[0].edges).has('eave'), '伝法邸：slope・辺ロール（ridge/eave）が Geometry から');
+const C = configFromRoofModel(M, undefined, { name: '実例13邸' });
+ok(C.roofs.length === 1 && C.roofs[0].shape === 'gable', '実例13邸：一本通しで shape=gable');
+ok(C.roofs[0].slope === 5 && roleSet(C.roofs[0].edges).has('ridge') && roleSet(C.roofs[0].edges).has('eave'), '実例13邸：slope・辺ロール（ridge/eave）が Geometry から');
 
 if (fails.length) { console.error('❌ Roof Configuration (F-4) FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ Roof Configuration (F-4 Ver0) test: 全 ${pass} 件合格（Geometry 主導：shape/slope/edges を RoofModel から写像・Observation は overhang 補正だけ・slope は上書きしない＋伝法邸で一本通し）`);
+console.log(`✅ Roof Configuration (F-4 Ver0) test: 全 ${pass} 件合格（Geometry 主導：shape/slope/edges を RoofModel から写像・Observation は overhang 補正だけ・slope は上書きしない＋実例13邸で一本通し）`);

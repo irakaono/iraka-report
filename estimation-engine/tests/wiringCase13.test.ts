@@ -1,6 +1,6 @@
 // Phase F / 配線 結合テスト（Footprint → Runtime）。
 //   ★受入基準（配線）：UI ではなく「Geometry Pipeline が Runtime に届いたこと」。Studio が呼ぶのと同じ関数列を
-//     伝法邸 fixture で流し、Footprint→Facts→Candidate→Outline→DraftFace[]→RoofModel→roofQuantities を一本で通す。
+//     実例13邸 fixture で流し、Footprint→Facts→Candidate→Outline→DraftFace[]→RoofModel→roofQuantities を一本で通す。
 //   ★座標変換（placeFootprint＝画像→キャンバス）は Studio/UI の関心事なので、ここでは幾何を1つの座標系で閉じて検証。
 //     実機（PWA）の見た目確認はデプロイ後。設計上の合否はこの経路で判断する。
 //   ★Runtime は RoofModel が正（F#6）。RoofConfiguration(F-4) はこの経路に入れない（消費者ができるまで凍結）。
@@ -12,7 +12,7 @@ import { roleCounts } from '../src/geometry/roofEngine';
 import { wallFilter } from '../src/geometry/wallFilter';
 import { traceOutline } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -63,4 +63,4 @@ console.log(`  → roofQuantities          面積 ${qval(rq, 'roofArea').toFixed
 console.log('───────────────────────────────────────────────');
 
 if (fails.length) { console.error('❌ 配線 結合テスト FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ 配線 結合テスト（Footprint→Runtime）: 全 ${pass} 件合格（Studio と同じ関数列で伝法邸を一本通し・RoofModel が Runtime の正・F-4 は経路外）`);
+console.log(`✅ 配線 結合テスト（Footprint→Runtime）: 全 ${pass} 件合格（Studio と同じ関数列で実例13邸を一本通し・RoofModel が Runtime の正・F-4 は経路外）`);

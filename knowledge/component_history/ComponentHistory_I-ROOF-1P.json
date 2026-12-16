@@ -18,25 +18,25 @@
   "projectRefs": [
     {
       "projectId": "P2026-001",
-      "projectName": "実例9 柊平様邸",
+      "projectName": "実例9様邸",
       "quantity": 1,
       "note": "片流れ換気1P"
     },
     {
       "projectId": "P2026-002",
-      "projectName": "実例10 勝弘様邸",
+      "projectName": "実例10様邸",
       "quantity": 8,
       "note": "雨押え換気×8（中庭大型）"
     },
     {
       "projectId": "P2026-003",
-      "projectName": "実例11 勇人様邸",
+      "projectName": "実例11様邸",
       "quantity": 1,
       "note": "片流れ換気"
     },
     {
       "projectId": "P2026-004",
-      "projectName": "実例8 秀教様邸",
+      "projectName": "実例8様邸",
       "quantity": 1,
       "note": "片流れ換気+雨押え換気"
     },

@@ -1,12 +1,12 @@
 // Corner Snap（Confirmation 支援）テスト。
 //   ①単体：壁の端点＋H×V交点から角候補・クラスタで dedupe・snapToCorner の吸着/素通し。
-//   ②伝法邸 Canonical：認識した壁（fixture）から作った角候補が、外形頂点をアンカーとして必ず保存し、
+//   ②実例13邸 Canonical：認識した壁（fixture）から作った角候補が、外形頂点をアンカーとして必ず保存し、
 //     壁由来の角が外形頂点を実用しきい値内で被覆すること（＝「認識した壁の角へ吸着」が実データで成立）を回帰保護。
 import { wallFilter, type WallSegment } from '../src/geometry/wallFilter';
 import { traceOutline } from '../src/geometry/contourTrace';
 import { wallCorners, snapToCorner, clusterPoints } from '../src/geometry/cornerSnap';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -39,7 +39,7 @@ ok(near.x === 10 && near.y === 10, 'しきい値内は角へ完全一致');
 const far = snapToCorner({ x: 25, y: 25 }, corners, 6);
 ok(far.x === 25 && far.y === 25, 'しきい値外は素通し（座標そのまま）');
 
-// ── ② 伝法邸 Canonical 回帰 ──────────────────────────────
+// ── ② 実例13邸 Canonical 回帰 ──────────────────────────────
 const segs: VecSegment[] = (fix.segments as number[][]).map((a) => ({ x1: a[0], y1: a[1], x2: a[2], y2: a[3] }));
 const cfg: any = fix.canonical;
 const walls = wallFilter(segs, cfg.wallFilter);
@@ -70,4 +70,4 @@ const snapped = snapToCorner({ x: v0.x + 4, y: v0.y - 3 }, withFp, 10);
 ok(snapped.x === v0.x && snapped.y === v0.y, `外形頂点付近は角へ吸着 (${v0.x},${v0.y})`);
 
 if (fails.length) { console.error('❌ Corner Snap FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ Corner Snap test: 全 ${pass} 件合格（端点/交点/クラスタ/吸着＋伝法邸で外形頂点を全保存・壁角で被覆）`);
+console.log(`✅ Corner Snap test: 全 ${pass} 件合格（端点/交点/クラスタ/吸着＋実例13邸で外形頂点を全保存・壁角で被覆）`);

@@ -10,7 +10,7 @@ import { IrakaEstimation } from '../src/index.js';
 // ─────────────────────────────────────────────────────────
 const TEST_CASES = [
   {
-    id: 'Case001', name: '実例9 柊平様邸',
+    id: 'Case001', name: '実例9様邸',
     projectId: 'P2026-001',
     input: {
       elevationFlags: {
@@ -40,7 +40,7 @@ const TEST_CASES = [
     notes: '基本片流れ。2F北向き水下。'
   },
   {
-    id: 'Case004', name: '実例8 秀教様邸',
+    id: 'Case004', name: '実例8様邸',
     projectId: 'P2026-004',
     input: {
       elevationFlags: {

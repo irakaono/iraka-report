@@ -368,7 +368,7 @@ if __name__ == "__main__":
     out = write_mitsumori_v2(
         template_path="/tmp/mitsumori.xlsx",
         out_path="/mnt/user-data/outputs/実例9様邸_御見積書_Evidence連動.xlsx",
-        project_info={"client":"実例9　柊平","name":"実例9　柊平様邸 新築工事","address":""},
+        project_info={"client":"実例9　","name":"実例9　様邸 新築工事","address":""},
         rows_data=rows,
         ev_map=ev_map,
         project_id=PROJECT_ID

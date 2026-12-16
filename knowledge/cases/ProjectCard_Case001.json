@@ -2,9 +2,9 @@
   "_schema": "IrakaProjectCard Ver.1.0",
   "_description": "甍AI積算OS — 案件単位の全情報を保存するProjectCard。積算→受注→施工→実績→反省まで一気通貫。",
   "projectId": "P2026-001",
-  "name": "実例9 柊平様邸 新築工事",
+  "name": "実例9様邸 新築工事",
   "address": "",
-  "client": "実例9 柊平",
+  "client": "実例9",
   "location": "saitama",
   "createdAt": "2026-07-06",
   "status": "confirmed",
@@ -29,7 +29,7 @@
     ]
   },
   "drawings": {
-    "pdfPath": "uploads/実例9柊平様邸変更合意契約時図面.pdf",
+    "pdfPath": "uploads/実例9様邸変更合意契約時図面.pdf",
     "pageCount": 4,
     "elevationPage": 3,
     "scale": 0.01,

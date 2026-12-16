@@ -1,6 +1,6 @@
 // Phase F / F-2 Roof Analyzer（Ver0）テスト。
 //   ①単体：小さな張り出し→roof_exclusion_candidate（根拠付き）／大きい張り出し→roof_keep_candidate／矩形→本体keepのみ／凹み→valley。
-//   ②伝法邸 Canonical：Geometry Facts → 候補。★候補の kind は3種のみ・reason は数値を持つ・判定名（ポーチ/出窓/庇）は出さない。
+//   ②実例13邸 Canonical：Geometry Facts → 候補。★候補の kind は3種のみ・reason は数値を持つ・判定名（ポーチ/出窓/庇）は出さない。
 //     ★F-2 は候補を返すだけ（外形＝ポリゴンは返さない・変更しない）。
 import { analyzeRoof } from '../src/geometry/roofAnalyzer';
 import type { RoofCandidate } from '../src/geometry/roofAnalyzer';
@@ -9,7 +9,7 @@ import { wallFilter } from '../src/geometry/wallFilter';
 import { traceOutline } from '../src/geometry/contourTrace';
 import type { Pt } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -39,7 +39,7 @@ const bigNotch: Pt[] = [{ x: 0, y: 0 }, { x: 1000, y: 0 }, { x: 1000, y: 600 }, 
 const cn = ref(analyzeRoof(geometryFeatures(bigNotch)), 'notch-0');
 ok(!!cn && cn.kind === 'valley_candidate' && cn.reason.rule === 'notch_forms_valley', '大きな凹み→谷候補(notch_forms_valley)');
 
-// ── ② 伝法邸 Canonical 回帰 ──────────────────────────────
+// ── ② 実例13邸 Canonical 回帰 ──────────────────────────────
 const segs: VecSegment[] = (fix.segments as number[][]).map((a) => ({ x1: a[0], y1: a[1], x2: a[2], y2: a[3] }));
 const cfg: any = fix.canonical;
 const walls = wallFilter(segs, cfg.wallFilter);
@@ -51,7 +51,7 @@ ok(C.length === 7 && cnt('roof_keep_candidate') === 1 && cnt('roof_exclusion_can
   `候補 計7（keep1/exclusion4/valley2）実 ${C.length}(${cnt('roof_keep_candidate')}/${cnt('roof_exclusion_candidate')}/${cnt('valley_candidate')})`);
 ok(C.every((c) => KINDS.includes(c.kind)), '候補の kind は3種のみ');
 
-// ★伝法邸の小さな張り出し（出窓相当・幅24）が根拠付きで除外候補になっている。
+// ★実例13邸の小さな張り出し（出窓相当・幅24）が根拠付きで除外候補になっている。
 const excl = C.filter((c) => c.kind === 'roof_exclusion_candidate');
 ok(excl.length === 4 && excl.every((c) => c.reason.rule === 'shallow_narrow_protrusion'), '4つの小さな張り出しが除外候補');
 ok(excl.every((c) => typeof c.reason.depth === 'number' && typeof c.reason.width === 'number' && typeof c.reason.ratio === 'number'), '除外候補の根拠は数値（奥行/幅/比率）');
@@ -69,4 +69,4 @@ ok(!/ポーチ|porch|出窓|庇|下屋|バルコニー|eave|gable/.test(dump), '
 ok(Array.isArray(C) && C.every((c) => Object.keys(c).sort().join(',') === 'featureRef,kind,reason'), 'F-2 は候補のみ返す（polygon/vertices を持たない）');
 
 if (fails.length) { console.error('❌ Roof Analyzer FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ Roof Analyzer (F-2 Ver0) test: 全 ${pass} 件合格（除外/保持/谷を根拠付きで返す・判定名は出さない・外形は変更しない＋伝法邸 keep1/exclusion4/valley2）`);
+console.log(`✅ Roof Analyzer (F-2 Ver0) test: 全 ${pass} 件合格（除外/保持/谷を根拠付きで返す・判定名は出さない・外形は変更しない＋実例13邸 keep1/exclusion4/valley2）`);

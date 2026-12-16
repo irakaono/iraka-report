@@ -1,13 +1,13 @@
 // Phase F / F-1 Footprint Feature Extractor テスト。
 //   ①単体：矩形＝tab 0・矩形性1／張り出し1つ／凹み1つ／内角。
-//   ②伝法邸 Canonical：footprint → Feature IR。★テストするのは Feature（頂点/辺/張り出しの位置・寸法・比率）だけ。
+//   ②実例13邸 Canonical：footprint → Feature IR。★テストするのは Feature（頂点/辺/張り出しの位置・寸法・比率）だけ。
 //     「ポーチ/出窓」等の判定名は一切テストしない（F#9・それは F-2 Roof Analyzer の責務）。
 import { geometryFeatures } from '../src/geometry/footprintFeatures';
 import { wallFilter } from '../src/geometry/wallFilter';
 import { traceOutline } from '../src/geometry/contourTrace';
 import type { Pt } from '../src/geometry/contourTrace';
 import type { VecSegment } from '../src/geometry/topology';
-import fix from './fixtures/denbou-p3-axis.json';
+import fix from './fixtures/case13-p3-axis.json';
 
 let pass = 0; const fails: string[] = [];
 const ok = (c: boolean, l: string) => { if (c) pass++; else fails.push(l); };
@@ -37,7 +37,7 @@ ok(fn1.notches[0].depth === 20 && fn1.notches[0].width === 20, '凹みの奥行2
 // 入角（reflex）が2つ出る（カットの根元）。
 ok(fn1.vertices.filter((v) => !v.convex).length === 2, '凹みは入角2');
 
-// ── ② 伝法邸 Canonical 回帰 ───────────────────────────
+// ── ② 実例13邸 Canonical 回帰 ───────────────────────────
 const segs: VecSegment[] = (fix.segments as number[][]).map((a) => ({ x1: a[0], y1: a[1], x2: a[2], y2: a[3] }));
 const cfg: any = fix.canonical;
 const walls = wallFilter(segs, cfg.wallFilter);
@@ -69,4 +69,4 @@ ok(F.protrusions.some((t) => t.capMid.x >= 760 && t.width <= 72), '右側に小�
 ok(F.protrusions.some((t) => t.capMid.y >= 620), '底部に張り出し（ポーチ相当スケール）を検出');
 
 if (fails.length) { console.error('❌ Footprint Feature FAIL:\n' + fails.map((f) => '  - ' + f).join('\n')); process.exit(1); }
-console.log(`✅ Footprint Feature (F-1) test: 全 ${pass} 件合格（矩形/張り出し/凹み/内角＋伝法邸で頂点38・面積/BBox=canonical・張り出し4/凹み5。判定名は付けない）`);
+console.log(`✅ Footprint Feature (F-1) test: 全 ${pass} 件合格（矩形/張り出し/凹み/内角＋実例13邸で頂点38・面積/BBox=canonical・張り出し4/凹み5。判定名は付けない）`);

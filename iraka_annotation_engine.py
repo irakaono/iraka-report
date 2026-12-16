@@ -466,13 +466,13 @@ if __name__ == "__main__":
         annotations,
         "/mnt/user-data/outputs/実例9様邸_AnnotationJSON.json",
         project_id="P2026-001",
-        pdf_path="実例9柊平様邸変更合意契約時図面.pdf"
+        pdf_path="実例9様邸変更合意契約時図面.pdf"
     )
     print("AnnotationJSON保存完了")
 
     # ── PDF描画（RULE-411: 座標はAnnotationJSONから）──
     render_annotations_to_pdf(
-        src_pdf="/mnt/user-data/uploads/実例9柊平様邸変更合意契約時図面_制震ダンパー位置_.pdf",
+        src_pdf="/mnt/user-data/uploads/実例9様邸変更合意契約時図面_制震ダンパー位置_.pdf",
         annotations=annotations,
         evidence_cards=evidence_cards,
         out_pdf="/mnt/user-data/outputs/実例9様邸_赤ペンPDF_座標保証版.pdf"
